@@ -1,0 +1,2007 @@
+<!DOCTYPE html>
+<html lang="ms" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAFER PRO - Papan Pemuka Keselamatan Industri Pintar</title>
+    <!-- Tailwind CSS untuk reka bentuk responsif premium -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome untuk ikon industri yang relevan -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter untuk kejelasan tipografi tinggi -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        safety: {
+                            yellow: '#F59E0B',
+                            orange: '#F97316',
+                            blue: '#1E3A8A',
+                            darkBlue: '#172554',
+                            green: '#10B981',
+                            darkGreen: '#065F46'
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        :root {
+            --safety-font-multiplier: 1rem;
+        }
+        .dynamic-text {
+            font-size: calc(var(--safety-font-multiplier) * 0.95);
+        }
+        .dynamic-title {
+            font-size: calc(var(--safety-font-multiplier) * 1.15);
+        }
+        .dynamic-heading {
+            font-size: calc(var(--safety-font-multiplier) * 1.5);
+        }
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+        /* Mobile Simulator Screen Styles */
+        .phone-frame {
+            border: 12px solid #1e293b;
+            border-radius: 40px;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25);
+            position: relative;
+        }
+        .phone-notch {
+            width: 120px;
+            height: 25px;
+            background: #1e293b;
+            border-bottom-left-radius: 15px;
+            border-bottom-right-radius: 15px;
+            position: absolute;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 50;
+        }
+        /* Smooth height transition for card details expansion */
+        .expandable-content {
+            transition: max-height 0.3s ease-out, opacity 0.3s ease-out, margin-top 0.3s ease-out;
+            max-height: 0;
+            opacity: 0;
+            overflow: hidden;
+        }
+        .expandable-content.expanded {
+            max-height: 200px;
+            opacity: 1;
+            margin-top: 12px;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 font-sans min-h-screen transition-colors duration-300">
+
+<div id="app" class="flex flex-col min-h-screen pb-12">
+    
+    <!-- TOP NAVIGATION BAR -->
+    <header class="sticky top-0 z-40 bg-white/95 dark:bg-slate-900/95 backdrop-blur border-b border-slate-200 dark:border-slate-800 transition-colors shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            
+            <!-- Logo Section with accurate safety emblem (Shield + Gear + Cross) -->
+            <div class="flex items-center gap-3 cursor-pointer" onclick="showSection('home')">
+                <div class="bg-gradient-to-tr from-orange-500 to-amber-500 p-2 rounded-xl text-white shadow-lg shadow-orange-500/20 flex items-center justify-center">
+                    <!-- Perfect double-layered industrial gear shield logo -->
+                    <svg class="w-6 h-6 text-white" viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M12 22C17.5228 22 22 17.5228 22 12C22 6.47715 17.5228 2 12 2C6.47715 2 2 6.47715 2 12C2 17.5228 6.47715 22 12 22Z" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 5V19M5 12H19" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+                        <path d="M12 2L4 5V11C4 16.55 7.42 21.74 12 23C16.58 21.74 20 16.55 20 11V5L12 2Z" fill="currentColor" fill-opacity="0.15" stroke="currentColor" stroke-width="1.5"/>
+                    </svg>
+                </div>
+                <div>
+                    <span class="text-xl font-black tracking-wider bg-gradient-to-r from-slate-900 via-orange-600 to-amber-500 dark:from-white dark:via-orange-400 dark:to-amber-300 bg-clip-text text-transparent">SAFER PRO</span>
+                    <span class="block text-[9px] font-bold text-slate-500 dark:text-slate-400 tracking-widest uppercase">Papan Keselamatan v6.5</span>
+                </div>
+            </div>
+
+            <!-- Central Desktop Search Bar -->
+            <div class="hidden md:flex flex-1 max-w-md relative mx-4">
+                <div class="relative w-full">
+                    <input type="text" id="search-bar" oninput="handleSearch(this.value)" placeholder="Cari panduan keselamatan..." class="w-full bg-slate-100 dark:bg-slate-800 text-sm pl-10 pr-10 py-2.5 rounded-xl border border-transparent focus:border-orange-500 focus:bg-white dark:focus:bg-slate-950 focus:outline-none transition-all placeholder-slate-400 dark:placeholder-slate-500">
+                    <div class="absolute left-3.5 top-3.5 text-slate-400 dark:text-slate-500">
+                        <i class="fa-solid fa-magnifying-glass text-xs"></i>
+                    </div>
+                    <button id="voice-search-btn" onclick="startVoiceSearch()" class="absolute right-3 top-3 text-slate-400 hover:text-orange-500 dark:text-slate-500 dark:hover:text-orange-400 transition" title="Carian Suara">
+                        <i class="fa-solid fa-microphone"></i>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Utility Controls (Language, Theme, Font Settings, Bookmarks, QR Share) -->
+            <div class="flex items-center gap-2">
+                <!-- Language Selector -->
+                <div class="relative">
+                    <select id="lang-selector" onchange="changeLanguage(this.value)" class="bg-slate-100 dark:bg-slate-800 text-xs font-bold py-2 px-3 rounded-lg border border-transparent focus:border-orange-500 focus:outline-none cursor-pointer">
+                        <option value="ms">Melayu (Standard)</option>
+                        <option value="en">English</option>
+                        <option value="zh">中文 (Mandarin)</option>
+                        <option value="hi">हिन्दी (Hindi)</option>
+                        <option value="id">Indonesia</option>
+                    </select>
+                </div>
+
+                <!-- QR Share Trigger Button (Can be opened & closed back) -->
+                <button onclick="toggleQRModal()" class="p-2 rounded-lg bg-orange-500/10 hover:bg-orange-500 hover:text-white text-orange-500 transition animate-pulse" title="Kod QR Hubungan Lapangan / Telefon">
+                    <i class="fa-solid fa-qrcode text-lg"></i>
+                </button>
+
+                <!-- Theme Toggle -->
+                <button onclick="toggleDarkMode()" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Tukar Tema">
+                    <i id="theme-icon" class="fa-solid fa-moon text-lg"></i>
+                </button>
+
+                <!-- Font Control Sidebar Toggle (Can be opened & closed back) -->
+                <button onclick="toggleSidebar('settings-sidebar')" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Saiz Tulisan">
+                    <i class="fa-solid fa-font text-lg"></i>
+                </button>
+
+                <!-- Bookmark Trigger with badge count (Can be opened & closed back) -->
+                <button onclick="toggleSidebar('bookmark-sidebar')" class="p-2 relative rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition" title="Penanda Buku">
+                    <i class="fa-solid fa-bookmark text-lg"></i>
+                    <span id="bookmark-badge" class="absolute -top-1 -right-1 bg-orange-500 text-white text-[9px] font-bold w-4 h-4 rounded-full flex items-center justify-center hidden">0</span>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Sticky Search Area -->
+    <div class="md:hidden p-3 bg-white dark:bg-slate-900 border-b border-slate-200 dark:border-slate-800 transition-colors flex gap-2">
+        <div class="relative flex-1">
+            <input type="text" id="search-bar-mobile" oninput="handleSearch(this.value)" placeholder="Cari panduan..." class="w-full bg-slate-100 dark:bg-slate-800 text-sm pl-9 pr-9 py-2.5 rounded-lg border border-transparent focus:border-orange-500 focus:outline-none">
+            <div class="absolute left-3 top-3 text-slate-400">
+                <i class="fa-solid fa-magnifying-glass text-xs"></i>
+            </div>
+            <button onclick="startVoiceSearch()" class="absolute right-3 top-3 text-slate-400 hover:text-orange-500">
+                <i class="fa-solid fa-microphone"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Toast Alerts (Self-closing message box) -->
+    <div id="toast" class="fixed bottom-5 right-5 z-50 transform translate-y-10 opacity-0 transition-all duration-300 bg-slate-900 text-white dark:bg-white dark:text-slate-900 px-4 py-3 rounded-xl shadow-2xl flex items-center gap-3 max-w-sm pointer-events-none border border-slate-700/50">
+        <span id="toast-icon" class="text-orange-500"><i class="fa-solid fa-circle-check"></i></span>
+        <span id="toast-msg" class="text-xs font-semibold">Tindakan berjaya!</span>
+    </div>
+
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 pt-6">
+        
+        <!-- HOME SECTION -->
+        <section id="section-home" class="space-y-8 block">
+            
+            <!-- Hero banner featuring high-end visuals and on-site deployment -->
+            <div class="relative bg-gradient-to-r from-slate-900 via-slate-800 to-slate-950 rounded-3xl overflow-hidden shadow-2xl p-6 sm:p-10 border border-slate-800">
+                <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,rgba(249,115,22,0.15),transparent)] pointer-events-none"></div>
+                <div class="absolute bottom-0 right-0 opacity-10 pointer-events-none transform translate-y-10 translate-x-10">
+                    <i class="fa-solid fa-triangle-exclamation text-[250px] text-white"></i>
+                </div>
+                <div class="max-w-2xl relative z-10 space-y-4">
+                    <span class="inline-flex items-center gap-1.5 bg-orange-500/10 text-orange-400 px-3 py-1.5 rounded-full text-xs font-bold tracking-wider uppercase border border-orange-500/20">
+                        <span class="w-2 h-2 rounded-full bg-orange-500 animate-pulse"></span>
+                        <span data-translate="app_status">Sistem Keselamatan Aktif</span>
+                    </span>
+                    <h1 class="text-3xl sm:text-5xl font-black text-white tracking-tight leading-tight">
+                        <span data-translate="hero_title">Papan Panduan Keselamatan Industri Pintar</span>
+                    </h1>
+                    <p class="text-slate-300 text-sm sm:text-base leading-relaxed" data-translate="hero_subtitle">
+                        Platform kawalan inklusif bagi kilang, tapak pembinaan, bengkel kenderaan, serta sektor perladangan dan pertanian ke arah standard keselamatan sifar kemalangan.
+                    </p>
+                    <div class="flex flex-wrap gap-3 pt-2">
+                        <button onclick="scrollToCategories()" class="bg-gradient-to-r from-orange-500 to-amber-500 hover:from-orange-600 hover:to-amber-600 text-white text-xs font-extrabold px-6 py-3.5 rounded-xl transition shadow-lg shadow-orange-500/25 flex items-center gap-2">
+                            <span data-translate="explore_btn">Mula Jelajah Lokasi</span>
+                            <i class="fa-solid fa-circle-chevron-down"></i>
+                        </button>
+                        <button onclick="showSection('general')" class="bg-slate-800/90 hover:bg-slate-700 text-slate-200 text-xs font-extrabold px-6 py-3.5 rounded-xl border border-slate-700 transition flex items-center gap-2">
+                            <span data-translate="general_btn">20 Panduan Keselamatan Am</span>
+                            <i class="fa-solid fa-shield-halved"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- OBJECTIVES MODULE -->
+            <div class="space-y-4">
+                <div class="flex items-center gap-2.5 border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <div class="w-2 h-6 bg-gradient-to-b from-orange-500 to-amber-500 rounded-full"></div>
+                    <h2 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100" data-translate="obj_title">Objektif Panduan Keselamatan Industri</h2>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
+                    <!-- Objective Card 1 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-person-falling-burst text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_1_title">1. Mengelakkan Kemalangan</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_1_desc">Mengelakkan kemalangan dan kecederaan di tempat kerja secara proaktif.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective Card 2 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-blue-500/10 text-blue-600 dark:text-blue-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-house-medical-flag text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_2_title">2. Melindungi Kesihatan</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_2_desc">Melindungi kesihatan pekerja daripada bahaya pekerjaan yang memudaratkan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective Card 3 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-amber-500/10 text-amber-600 dark:text-amber-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-gears text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_3_title">3. Penggunaan Alatan Selamat</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_3_desc">Memastikan penggunaan mesin, peralatan dan bahan dilakukan dengan selamat.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective Card 4 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-purple-500/10 text-purple-600 dark:text-purple-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-graduation-cap text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_4_title">4. Meningkatkan Kesedaran</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_4_desc">Meningkatkan kesedaran pekerja tentang prosedur keselamatan industri.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective Card 5 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-orange-500/10 text-orange-600 dark:text-orange-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-scale-balanced text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_5_title">5. Pematuhan Undang-undang</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_5_desc">Mematuhi undang-undang dan peraturan keselamatan keselamatan kebangsaan.</p>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Objective Card 6 -->
+                    <div class="bg-white dark:bg-slate-900 p-5 rounded-2xl shadow-sm border border-slate-200/60 dark:border-slate-800/60 transition duration-300">
+                        <div class="flex gap-4">
+                            <div class="bg-rose-500/10 text-rose-600 dark:text-rose-400 p-3 rounded-xl h-fit">
+                                <i class="fa-solid fa-heart-pulse text-xl"></i>
+                            </div>
+                            <div class="space-y-1">
+                                <h3 class="font-bold text-slate-800 dark:text-slate-200 text-sm" data-translate="obj_6_title">6. Suasana Kerja Produktif</h3>
+                                <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="obj_6_desc">Mewujudkan suasana kerja yang selamat, sihat, bahagia dan produktif.</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- FOUR FOCUS LOCATIONS LIST -->
+            <div id="safety-locations" class="space-y-4 pt-4">
+                <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-2 h-6 bg-orange-500 rounded-full"></div>
+                        <h2 class="text-xl font-extrabold tracking-tight text-slate-800 dark:text-slate-100" data-translate="loc_head">Pilih Lokasi Keselamatan (20 Panduan Setiap Lokasi)</h2>
+                    </div>
+                    <span class="text-xs font-bold text-orange-500 bg-orange-500/10 px-3 py-1 rounded-full border border-orange-500/20" data-translate="loc_total_badge">80 Perkara Khusus</span>
+                </div>
+                
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Location 1: KILANG -->
+                    <div onclick="showLocation('kilang')" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="bg-slate-900 text-orange-400 p-3 rounded-xl group-hover:bg-orange-500 group-hover:text-white transition duration-300">
+                                    <i class="fa-solid fa-industry text-xl"></i>
+                                </div>
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-1 bg-red-500/10 text-red-500 rounded-md border border-red-500/10" data-translate="risk_high">Risiko Tinggi</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100" data-translate="loc_kilang_title">Kilang Pembuatan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="loc_kilang_desc">Piawaian LOTO, kawalan jentera berkuasa, sensor automasi, pengendalian gas bertekanan tinggi.</p>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300" data-translate="read_guide">20 Perkara Utama</span>
+                            <span class="text-orange-500 text-sm group-hover:translate-x-1.5 transition-transform duration-300"><i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Location 2: TAPAK PEMBINAAN -->
+                    <div onclick="showLocation('pembinaan')" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="bg-slate-900 text-amber-400 p-3 rounded-xl group-hover:bg-amber-500 group-hover:text-slate-900 transition duration-300">
+                                    <i class="fa-solid fa-helmet-safety text-xl"></i>
+                                </div>
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-1 bg-rose-500/10 text-rose-600 rounded-md border border-rose-500/10" data-translate="risk_extreme">Risiko Ekstrem</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100" data-translate="loc_pembinaan_title">Tempat Pembinaan</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="loc_pembinaan_desc">Abah-abah keselamatan, pemeriksaan perancah besi, kren angkat berat, pemantauan zon runtuhan tanah.</p>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300" data-translate="read_guide">20 Perkara Utama</span>
+                            <span class="text-orange-500 text-sm group-hover:translate-x-1.5 transition-transform duration-300"><i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Location 3: BENGKEL KERETA -->
+                    <div onclick="showLocation('bengkel')" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="bg-slate-900 text-blue-400 p-3 rounded-xl group-hover:bg-blue-500 group-hover:text-white transition duration-300">
+                                    <i class="fa-solid fa-wrench text-xl"></i>
+                                </div>
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-1 bg-red-500/10 text-red-500 rounded-md border border-red-500/10" data-translate="risk_high">Risiko Tinggi</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100" data-translate="loc_bengkel_title">Bengkel Kereta</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="loc_bengkel_desc">Penggantungan bicu lif, pengurusan tumpahan minyak pelincir, kimpalan api, keselamatan bateri asid plumbum.</p>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300" data-translate="read_guide">20 Perkara Utama</span>
+                            <span class="text-orange-500 text-sm group-hover:translate-x-1.5 transition-transform duration-300"><i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </div>
+
+                    <!-- Location 4: PERLADANGAN & PERTANIAN -->
+                    <div onclick="showLocation('perladangan')" class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200/80 dark:border-slate-800/80 shadow-sm hover:shadow-xl transition-all duration-300 overflow-hidden group cursor-pointer flex flex-col justify-between">
+                        <div class="p-6 space-y-4">
+                            <div class="flex items-center justify-between">
+                                <div class="bg-slate-900 text-emerald-400 p-3 rounded-xl group-hover:bg-emerald-500 group-hover:text-white transition duration-300">
+                                    <i class="fa-solid fa-wheat-awn text-xl"></i>
+                                </div>
+                                <span class="text-[10px] font-bold tracking-wider uppercase px-2 py-1 bg-amber-500/10 text-amber-500 rounded-md border border-amber-500/10" data-translate="risk_medium">Risiko Sederhana</span>
+                            </div>
+                            <h3 class="font-extrabold text-lg text-slate-800 dark:text-slate-100" data-translate="loc_perladangan_title">Perladangan & Pertanian</h3>
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="loc_perladangan_desc">Semburan racun perosak, operasi traktor tanah, pemanduan lasak ATV, pendedahan haba terik cuaca.</p>
+                        </div>
+                        <div class="px-6 py-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex justify-between items-center">
+                            <span class="text-xs font-extrabold text-slate-600 dark:text-slate-300" data-translate="read_guide">20 Perkara Utama</span>
+                            <span class="text-orange-500 text-sm group-hover:translate-x-1.5 transition-transform duration-300"><i class="fa-solid fa-arrow-right-long"></i></span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- PHONE PREVIEW SIMULATOR BANNER -->
+            <div class="bg-slate-100 dark:bg-slate-900/60 p-6 rounded-3xl border border-slate-200 dark:border-slate-800 flex flex-col lg:flex-row items-center gap-8 shadow-inner">
+                <div class="flex-1 space-y-4 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-orange-500/10 text-orange-600 dark:text-orange-400 px-3 py-1 rounded-full text-xs font-bold border border-orange-500/20">
+                        <i class="fa-solid fa-mobile-screen"></i>
+                        <span data-translate="sim_badge">Simulator Responsif Terbina</span>
+                    </div>
+                    <h3 class="text-2xl font-extrabold text-slate-800 dark:text-white" data-translate="sim_title">Uji Paparan Telefon Kerja Secara Langsung</h3>
+                    <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed" data-translate="sim_desc">
+                        Sebagai pembangun aplikasi industri, anda boleh mensimulasikan paparan tapak kerja di telefon pintar secara selari terus dari skrin komputer anda di bawah.
+                    </p>
+                    <button onclick="toggleMobileSimulator()" class="bg-orange-500 hover:bg-orange-600 text-white text-xs font-extrabold px-5 py-3 rounded-xl transition shadow shadow-orange-500/20 inline-flex items-center gap-2">
+                        <i class="fa-solid fa-laptop-code"></i>
+                        <span data-translate="sim_toggle_btn">Paparkan / Sorok Simulator Mudah Alih</span>
+                    </button>
+                </div>
+                
+                <!-- Toggleable Mobile Simulator Wrapper -->
+                <div id="mobile-simulator-wrapper" class="hidden w-full max-w-[320px] transition-all duration-500">
+                    <div class="phone-frame bg-slate-950 p-2 border-slate-800 dark:border-slate-700">
+                        <div class="phone-notch"></div>
+                        <div class="rounded-[30px] overflow-hidden bg-slate-50 dark:bg-slate-900 h-[480px] overflow-y-auto no-scrollbar border border-slate-800/40 relative">
+                            <div id="simulated-content" class="p-3 space-y-4 text-left">
+                                <div class="flex items-center justify-between border-b pb-2 mb-2 border-slate-200 dark:border-slate-800">
+                                    <div class="flex items-center gap-1">
+                                        <i class="fa-solid fa-shield-halved text-orange-500 text-xs"></i>
+                                        <span class="text-[10px] font-black text-slate-800 dark:text-white tracking-widest uppercase">SAFER PRO MOBILE</span>
+                                    </div>
+                                    <button onclick="toggleMobileSimulator()" class="text-slate-400 hover:text-slate-600 text-xs"><i class="fa-solid fa-circle-xmark"></i></button>
+                                </div>
+                                <div class="bg-orange-500/10 border border-orange-500/20 p-2.5 rounded-xl text-[9px] text-orange-600 dark:text-orange-400 font-bold">
+                                    <i class="fa-solid fa-qrcode mr-1"></i> Pautan Sedia Digunakan di Telefon!
+                                </div>
+                                <div class="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-sm border space-y-1">
+                                    <h4 class="text-[10px] font-extrabold">1. Pemakaian PPE</h4>
+                                    <p class="text-[8px] text-slate-400">Sentiasa gunakan pelindung muka dan kasut berujung keluli di zon kerja.</p>
+                                </div>
+                                <div class="p-2 bg-white dark:bg-slate-800 rounded-lg shadow-sm border space-y-1">
+                                    <h4 class="text-[10px] font-extrabold">2. Kunci Sistem LOTO</h4>
+                                    <p class="text-[8px] text-slate-400">Pastikan punca kuasa dikunci sepenuhnya sebelum menyelenggara mesin.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GENERAL SAFETY GUIDELINES SECTION (20 Items) -->
+        <section id="section-general" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="showSection('home')" class="bg-slate-200 dark:bg-slate-800 hover:bg-orange-500 hover:text-white text-xs font-bold p-2.5 rounded-xl transition" title="Kembali">
+                        <i class="fa-solid fa-arrow-left-long"></i>
+                    </button>
+                    <div>
+                        <h2 class="text-xl sm:text-2xl font-black text-slate-800 dark:text-slate-100 dynamic-heading" data-translate="general_h2">20 Panduan Keselamatan Am Diri</h2>
+                        <p class="text-xs text-slate-500 dark:text-slate-400" data-translate="general_sub">Standard keselamatan wajib untuk perlindungan diri baseline di lapangan.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="showSection('home')" class="bg-rose-500/10 hover:bg-rose-500 hover:text-white border border-rose-500/20 text-rose-500 text-xs font-bold px-3 py-2 rounded-xl transition" data-translate="close_section">
+                        Tutup & Kembali
+                    </button>
+                    <span id="general-search-count" class="text-xs bg-slate-200 dark:bg-slate-800 px-3.5 py-2 rounded-xl font-bold text-slate-600 dark:text-slate-300">Menunjukkan 20 panduan</span>
+                </div>
+            </div>
+
+            <!-- Guidelines Grid Container -->
+            <div id="general-guidelines-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Filled dynamically via JS -->
+            </div>
+        </section>
+
+        <!-- LOCATION DETAIL SECTION (20 Items dynamically loaded per sector) -->
+        <section id="section-location" class="hidden space-y-6">
+            <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 border-b border-slate-200 dark:border-slate-800 pb-4">
+                <div class="flex items-center gap-3">
+                    <button onclick="showSection('home')" class="bg-slate-200 dark:bg-slate-800 hover:bg-orange-500 hover:text-white text-xs font-bold p-2.5 rounded-xl transition" title="Kembali">
+                        <i class="fa-solid fa-arrow-left-long"></i>
+                    </button>
+                    <div>
+                        <h2 id="location-detail-title" class="text-xl sm:text-2xl font-black text-slate-800 dark:text-slate-100 dynamic-heading">Kilang Pembuatan</h2>
+                        <p id="location-detail-desc" class="text-xs text-slate-500 dark:text-slate-400">Piawaian pematuhan jentera & barisan pengeluaran.</p>
+                    </div>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button onclick="showSection('home')" class="bg-rose-500/10 hover:bg-rose-500 hover:text-white border border-rose-500/20 text-rose-500 text-xs font-bold px-3 py-2 rounded-xl transition" data-translate="close_section">
+                        Tutup & Kembali
+                    </button>
+                    <span id="location-badge" class="text-xs bg-orange-500/15 text-orange-600 dark:text-orange-400 px-3.5 py-2 rounded-xl font-black border border-orange-500/10">20 Perkara Khusus Dinilai</span>
+                </div>
+            </div>
+
+            <!-- Detail List Container -->
+            <div id="location-guidelines-list" class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                <!-- Filled dynamically via JS -->
+            </div>
+        </section>
+    </main>
+
+    <!-- 1. Display & Font Scaling Settings Sidebar -->
+    <div id="settings-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div class="p-6 space-y-6">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-sliders text-orange-500"></i>
+                    <h3 class="font-extrabold text-slate-800 dark:text-slate-100" data-translate="sidebar_settings_title">Tetapan Paparan</h3>
+                </div>
+                <button onclick="toggleSidebar('settings-sidebar')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Font Size Adjuster Slide (Kecil ke Besar) - Sempurna -->
+            <div class="space-y-3">
+                <div class="flex justify-between items-center">
+                    <label class="text-xs font-extrabold text-slate-600 dark:text-slate-400" data-translate="font_label">Saiz Tulisan</label>
+                    <span id="font-size-indicator" class="text-xs font-bold bg-orange-100 text-orange-600 dark:bg-orange-950/40 dark:text-orange-400 px-2.5 py-1 rounded-lg">Sederhana</span>
+                </div>
+                <!-- Continuous Slider -->
+                <input type="range" id="font-range" min="1" max="5" value="3" oninput="adjustFontSize(this.value)" class="w-full h-2 bg-slate-200 dark:bg-slate-700 rounded-lg appearance-none cursor-pointer accent-orange-500">
+                <div class="flex justify-between text-[10px] font-bold text-slate-400 uppercase tracking-wider">
+                    <span data-translate="font_small">Kecil</span>
+                    <span data-translate="font_large">Besar</span>
+                </div>
+            </div>
+
+            <!-- Dark / Light Visual Contrast Switcher -->
+            <div class="space-y-3">
+                <label class="text-xs font-extrabold text-slate-600 dark:text-slate-400" data-translate="theme_label">Mod Kontras Warna</label>
+                <div class="grid grid-cols-2 gap-2">
+                    <button onclick="setTheme(false)" class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-sun text-amber-500 text-lg"></i>
+                        <span data-translate="theme_light">Cerah / Profesional</span>
+                    </button>
+                    <button onclick="setTheme(true)" class="p-3 border border-slate-200 dark:border-slate-800 rounded-xl hover:bg-slate-100 dark:hover:bg-slate-800 text-xs font-bold flex flex-col items-center gap-1.5 transition">
+                        <i class="fa-solid fa-moon text-indigo-400 text-lg"></i>
+                        <span data-translate="theme_dark">Gelap / Teknikal</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="p-4 flex flex-col gap-2 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800">
+            <button onclick="toggleSidebar('settings-sidebar')" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-orange-500 hover:text-white text-xs font-bold py-2.5 rounded-xl transition text-center" data-translate="close_info">
+                Tutup Panel
+            </button>
+            <div class="text-center text-[10px] font-bold tracking-widest text-slate-400 uppercase">
+                SAFER PRO ENGINE &copy; 2026
+            </div>
+        </div>
+    </div>
+
+    <!-- 2. Bookmark Reference List Sidebar -->
+    <div id="bookmark-sidebar" class="fixed top-0 right-0 h-full w-80 bg-white dark:bg-slate-900 shadow-2xl z-50 transform translate-x-full transition-transform duration-300 border-l border-slate-200 dark:border-slate-800 flex flex-col justify-between">
+        <div class="p-6 flex-grow flex flex-col overflow-hidden">
+            <div class="flex items-center justify-between border-b border-slate-200 dark:border-slate-800 pb-3 mb-4">
+                <div class="flex items-center gap-2">
+                    <i class="fa-solid fa-bookmark text-orange-500"></i>
+                    <h3 class="font-extrabold text-slate-800 dark:text-slate-100" data-translate="sidebar_bookmark_title">Rujukan Penanda Buku</h3>
+                </div>
+                <button onclick="toggleSidebar('bookmark-sidebar')" class="text-slate-400 hover:text-slate-600 dark:hover:text-white"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+
+            <!-- Bookmarks List (Scrollable) -->
+            <div id="bookmarks-list-container" class="flex-grow overflow-y-auto space-y-3 pr-1 no-scrollbar">
+                <!-- Empty State Fallback -->
+                <div id="bookmarks-empty" class="h-full flex flex-col items-center justify-center text-center p-6 text-slate-400">
+                    <i class="fa-solid fa-folder-open text-3xl mb-2"></i>
+                    <p class="text-xs font-semibold" data-translate="bookmark_empty">Tiada panduan keselamatan yang ditanda buku buat masa ini.</p>
+                </div>
+                <div id="bookmarks-list" class="space-y-3"></div>
+            </div>
+        </div>
+
+        <div class="p-4 bg-slate-50 dark:bg-slate-800/50 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
+            <button onclick="clearAllBookmarks()" class="w-full bg-rose-500/10 hover:bg-rose-500 hover:text-white border border-rose-500/20 text-rose-500 text-xs font-bold py-2 rounded-xl transition" data-translate="clear_bookmarks">Kosongkan Semua</button>
+            <button onclick="toggleSidebar('bookmark-sidebar')" class="w-full bg-slate-200 dark:bg-slate-700 hover:bg-orange-500 hover:text-white text-xs font-bold py-2 rounded-xl transition text-center" data-translate="close_info">Tutup Panel</button>
+        </div>
+    </div>
+
+    <!-- 3. Dynamic QR Code Modal for Field Deployment & Phone Access -->
+    <div id="qr-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-black/60 backdrop-blur-sm hidden p-4">
+        <div class="bg-white dark:bg-slate-900 rounded-3xl p-6 max-w-sm w-full border border-slate-200 dark:border-slate-800 shadow-2xl relative space-y-5">
+            <button onclick="toggleQRModal()" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600 dark:hover:text-white">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+            <div class="text-center space-y-1.5">
+                <h3 class="font-black text-lg text-slate-800 dark:text-slate-100" data-translate="qr_modal_title">QR Lapangan Kerja & Telefon</h3>
+                <p class="text-xs text-slate-500 dark:text-slate-400" data-translate="qr_modal_desc">Imbas kod untuk memindahkan garis panduan SAFER PRO terus ke telefon mudah alih pekerja di lapangan kerja aktif.</p>
+            </div>
+            
+            <!-- Dynamic QR Code Canvas/Image -->
+            <div class="flex flex-col items-center justify-center p-4 bg-slate-50 dark:bg-slate-950 rounded-2xl border border-slate-200/50 dark:border-slate-800/50">
+                <img id="qr-image" src="" alt="SAFER PRO QR Code" class="w-48 h-48 rounded-xl shadow-md border-4 border-white">
+                <span class="mt-3 text-[10px] font-bold text-orange-500 uppercase tracking-wider" id="qr-badge">Dihasilkan Secara Pintar</span>
+            </div>
+
+            <!-- Print Badge Button -->
+            <div class="flex flex-col gap-2">
+                <button onclick="printBadge()" class="w-full bg-gradient-to-r from-orange-500 to-amber-500 text-white font-extrabold text-xs py-3 rounded-xl shadow-lg shadow-orange-500/20 hover:from-orange-600 hover:to-amber-600 transition flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-print"></i>
+                    <span data-translate="print_qr_btn">Cetak Pelekat Keselamatan Telefon</span>
+                </button>
+                <button onclick="toggleQRModal()" class="w-full bg-slate-100 dark:bg-slate-800 hover:bg-slate-200 dark:hover:bg-slate-700 text-slate-600 dark:text-slate-300 text-xs font-bold py-2.5 rounded-xl transition text-center" data-translate="close_info">
+                    Tutup Pintu Kod QR
+                </button>
+            </div>
+        </div>
+    </div>
+
+</div>
+
+<script>
+    // Universal Dictionary for UI translation (5 Languages)
+    const translationUI = {
+        ms: {
+            app_status: "Sistem Keselamatan Aktif",
+            hero_title: "Papan Panduan Keselamatan Industri Pintar",
+            hero_subtitle: "Platform kawalan inklusif bagi kilang, tapak pembinaan, bengkel kenderaan, serta sektor perladangan dan pertanian ke arah standard keselamatan sifar kemalangan.",
+            explore_btn: "Mula Jelajah Lokasi",
+            general_btn: "20 Panduan Keselamatan Am",
+            obj_title: "Objektif Panduan Keselamatan Industri",
+            obj_1_title: "1. Mengelakkan Kemalangan",
+            obj_1_desc: "Mengelakkan kemalangan dan kecederaan di tempat kerja secara proaktif.",
+            obj_2_title: "2. Melindungi Kesihatan",
+            obj_2_desc: "Melindungi kesihatan pekerja daripada bahaya pekerjaan yang memudaratkan.",
+            obj_3_title: "3. Penggunaan Alatan Selamat",
+            obj_3_desc: "Memastikan penggunaan mesin, peralatan dan bahan dilakukan dengan selamat.",
+            obj_4_title: "4. Meningkatkan Kesedaran",
+            obj_4_desc: "Meningkatkan kesedaran pekerja tentang prosedur keselamatan industri.",
+            obj_5_title: "5. Pematuhan Undang-undang",
+            obj_5_desc: "Mematuhi undang-undang dan peraturan keselamatan keselamatan kebangsaan.",
+            obj_6_title: "6. Suasana Kerja Produktif",
+            obj_6_desc: "Mewujudkan suasana kerja yang selamat, sihat, bahagia dan produktif.",
+            loc_head: "Pilih Lokasi Keselamatan (20 Panduan Setiap Lokasi)",
+            loc_total_badge: "80 Perkara Khusus",
+            risk_high: "Risiko Tinggi",
+            risk_medium: "Risiko Sederhana",
+            risk_extreme: "Risiko Ekstrem",
+            loc_kilang_title: "Kilang Pembuatan",
+            loc_kilang_desc: "Piawaian LOTO, kawalan jentera berkuasa, sensor automasi, pengendalian gas bertekanan tinggi.",
+            loc_pembinaan_title: "Tempat Pembinaan",
+            loc_pembinaan_desc: "Abah-abah keselamatan, pemeriksaan perancah besi, kren angkat berat, pemantauan zon runtuhan tanah.",
+            loc_bengkel_title: "Bengkel Kereta",
+            loc_bengkel_desc: "Penggantungan bicu lif, pengurusan tumpahan minyak pelincir, kimpalan api, keselamatan bateri asid plumbum.",
+            loc_perladangan_title: "Perladangan & Pertanian",
+            loc_perladangan_desc: "Semburan racun perosak, operasi traktor tanah, pemanduan lasak ATV, pendedahan haba terik cuaca.",
+            read_guide: "20 Perkara Utama",
+            general_h2: "20 Panduan Keselamatan Am Diri",
+            general_sub: "Standard keselamatan wajib untuk perlindungan diri baseline di lapangan.",
+            sidebar_settings_title: "Tetapan Paparan",
+            font_label: "Saiz Tulisan",
+            font_small: "Kecil",
+            font_large: "Besar",
+            theme_label: "Mod Kontras Warna",
+            theme_light: "Cerah / Profesional",
+            theme_dark: "Gelap / Teknikal",
+            sidebar_bookmark_title: "Rujukan Penanda Buku",
+            bookmark_empty: "Tiada panduan keselamatan yang ditanda buku buat masa ini.",
+            clear_bookmarks: "Kosongkan Semua",
+            search_placeholder: "Cari panduan keselamatan...",
+            search_placeholder_mob: "Cari panduan...",
+            qr_modal_title: "QR Lapangan Kerja & Telefon",
+            qr_modal_desc: "Imbas kod untuk memindahkan garis panduan SAFER PRO terus ke telefon mudah alih pekerja di lapangan kerja aktif.",
+            print_qr_btn: "Cetak Pelekat Keselamatan Telefon",
+            sim_badge: "Simulator Responsif Terbina",
+            sim_title: "Uji Paparan Telefon Kerja Secara Langsung",
+            sim_desc: "Sebagai pembangun aplikasi industri, anda boleh mensimulasikan paparan tapak kerja di telefon pintar secara selari terus dari skrin komputer anda.",
+            sim_toggle_btn: "Paparkan / Sorok Simulator Mudah Alih",
+            listen: "Dengar Audio",
+            saved: "Disimpan",
+            save: "Simpan",
+            open_info: "Buka Info",
+            close_info: "Tutup Info",
+            close_section: "Tutup & Kembali"
+        },
+        en: {
+            app_status: "Safety System Active",
+            hero_title: "Smart Industrial Safety Guideboard",
+            hero_subtitle: "Inclusive control platform guiding factories, construction zones, workshops, and agriculture departments towards zero-accident targets.",
+            explore_btn: "Start Exploring Locations",
+            general_btn: "20 General Rules",
+            obj_title: "Industrial Safety Objectives",
+            obj_1_title: "1. Prevent Accidents",
+            obj_1_desc: "Proactively prevent and avoid physical injuries at active worksites.",
+            obj_2_title: "2. Protect Worker Health",
+            obj_2_desc: "Shield all employees from occupational and lingering environmental hazards.",
+            obj_3_title: "3. Safe Equipment Operation",
+            obj_3_desc: "Ensure heavy machinery, mechanical components, and fluids are safely operated.",
+            obj_4_title: "4. Raise Global Awareness",
+            obj_4_desc: "Improve workforce alertness regarding complex standard safety procedures.",
+            obj_5_title: "5. Legal Standards Compliance",
+            obj_5_desc: "Fully comply with local occupational safety regulations and national laws.",
+            obj_6_title: "6. Constructive Work Climate",
+            obj_6_desc: "Construct a hazard-free, comfortable, and productive work environment.",
+            loc_head: "Select Safety Sector (20 Guides Per Zone)",
+            loc_total_badge: "80 Dedicated Items",
+            risk_high: "High Risk",
+            risk_medium: "Medium Risk",
+            risk_extreme: "Extreme Risk",
+            loc_kilang_title: "Manufacturing Plant",
+            loc_kilang_desc: "LOTO guidelines, power drives control, automated sensors, high pressure gas handling.",
+            loc_pembinaan_title: "Construction Area",
+            loc_pembinaan_desc: "Full-body fall harness, scaffolding checks, heavy crane tasks, landslide monitoring.",
+            loc_bengkel_title: "Auto Workshop",
+            loc_bengkel_desc: "Hydraulic hoists, fluid spill management, fire welding, lead-acid battery isolation.",
+            loc_perladangan_title: "Plantation & Farming",
+            loc_perladangan_desc: "Chemical pesticides spray, tractor operations, rough ATV driving, weather exposure hazards.",
+            read_guide: "20 Main Guidelines",
+            general_h2: "20 General Safety Guidelines",
+            general_sub: "Mandatory individual safety benchmarks to sustain safety baselines.",
+            sidebar_settings_title: "Display Preferences",
+            font_label: "Font Scaling",
+            font_small: "Small",
+            font_large: "Large",
+            theme_label: "Color Theme Mode",
+            theme_light: "Light / Corporate",
+            theme_dark: "Dark / Technical",
+            sidebar_bookmark_title: "Bookmarks",
+            bookmark_empty: "No safety rules bookmarked at the moment.",
+            clear_bookmarks: "Delete All Bookmarks",
+            search_placeholder: "Search safety guidelines...",
+            search_placeholder_mob: "Search guidelines...",
+            qr_modal_title: "QR Mobile Access",
+            qr_modal_desc: "Scan code to deploy SAFER PRO guidelines immediately to worker mobile phones in active work zones.",
+            print_qr_btn: "Print Mobile Safety Sticker",
+            sim_badge: "In-Built Mobile Simulator",
+            sim_title: "Test Live Mobile Display Screen",
+            sim_desc: "As an industrial app developer, you can simulate worksite display on smart devices alongside your desktop preview.",
+            sim_toggle_btn: "Show / Hide Mobile Simulator Frame",
+            listen: "Listen Audio",
+            saved: "Saved",
+            save: "Save",
+            open_info: "Show Info",
+            close_info: "Hide Info",
+            close_section: "Close & Go Back"
+        },
+        zh: {
+            app_status: "安全防护监控中",
+            hero_title: "智能工业安全指南面板",
+            hero_subtitle: "面向制造厂、建筑工地、汽修厂、林业及农垦园区的全方位安全防护平台，助推“零伤亡”安全生产愿景实现。",
+            explore_btn: "开始探索位置",
+            general_btn: "20项通用准则",
+            obj_title: "工业生产安全大纲",
+            obj_1_title: "1. 杜绝工伤事故",
+            obj_1_desc: "全面筑牢防线，在作业区主动预防及规避身体伤害。",
+            obj_2_title: "2. 保障职场健康",
+            obj_2_desc: "使广大一线员工远离职业性疾病及各种长效毒害风险。",
+            obj_3_title: "3. 安全操作设备",
+            obj_3_desc: "确保高能耗设备、精密机械及重化物料的使用处于安全掌控中。",
+            obj_4_title: "4. 提高常态意识",
+            obj_4_desc: "促使从业人员掌握、遵从高难度行业安全规范流程。",
+            obj_5_title: "5. 严守法律法规",
+            obj_5_desc: "全面契合国家安全生产监督政策及卫生标准规定要求。",
+            obj_6_title: "6. 铸就高效环境",
+            obj_6_desc: "营造安全舒心、无事故风险的高质效卓越生产秩序。",
+            loc_head: "精选安全场所 (每个场所20条指南)",
+            loc_total_badge: "共计80项安全条款",
+            risk_high: "高危等级",
+            risk_medium: "中危等级",
+            risk_extreme: "极端危险",
+            loc_kilang_title: "制造工厂",
+            loc_kilang_desc: "挂牌上锁(LOTO)规程、传动部件防护、红外传感器、高压气体罐装防爆。",
+            loc_pembinaan_title: "建筑工地",
+            loc_pembinaan_desc: "全身式防坠双挂钩安全带、钢管脚手架验收、塔吊大臂指挥、基坑防塌方监测。",
+            loc_bengkel_title: "汽车维修厂",
+            loc_bengkel_desc: "液压大剪举升自锁、油液外溢吸收砂、防爆气割焊防回火、电瓶强酸腐蚀防范。",
+            loc_perladangan_title: "林业及农垦区",
+            loc_perladangan_desc: "专业农药防护口罩、农用拖拉机操作、沙滩越野车(ATV)避险、高温暴晒脱水急救。",
+            read_guide: "查阅20条规范",
+            general_h2: "20项个人通用安全准则",
+            general_sub: "适用于所有作业区域，提供最基础、全方位的防护盾牌。",
+            sidebar_settings_title: "界面显示设置",
+            font_label: "文字大小缩放",
+            font_small: "小",
+            font_large: "大",
+            theme_label: "颜色对比模式",
+            theme_light: "明亮 / 专业",
+            theme_dark: "深暗 / 技术",
+            sidebar_bookmark_title: "收藏指南参考",
+            bookmark_empty: "目前没有任何收藏的安全指南。",
+            clear_bookmarks: "清空所有收藏",
+            search_placeholder: "搜索安全指南...",
+            search_placeholder_mob: "搜索...",
+            qr_modal_title: "现场手机访问",
+            qr_modal_desc: "扫描二维码即可将本系统的安全规范直接推送到现场一线工人的手机上使用。",
+            print_qr_btn: "打印现场手机警告警示贴",
+            sim_badge: "内置移动模拟器",
+            sim_title: "实时测试移动电话显示屏",
+            sim_desc: "作为一名经验丰富的工业应用开发者，您可以在您的桌面预览旁，同步模拟智能终端上的显示效果。",
+            sim_toggle_btn: "显示 / 隐藏手机外壳模拟器",
+            listen: "听音频",
+            saved: "已保存",
+            save: "保存",
+            open_info: "展开详情",
+            close_info: "收起详情",
+            close_section: "关闭并返回"
+        },
+        hi: {
+            app_status: "सुरक्षा प्रणाली चालू है",
+            hero_title: "स्मार्ट औद्योगिक सुरक्षा गाइडबोर्ड",
+            hero_subtitle: "शून्य-दुर्घटना मानकों की ओर कारखानों, निर्माण क्षेत्रों, कार्यशालाओं और कृषि विभागों के लिए समावेशी सुरक्षा मार्गदर्शन मंच।",
+            explore_btn: "स्थानों की खोज शुरू करें",
+            general_btn: "20 सामान्य नियम",
+            obj_title: "औद्योगिक सुरक्षा उद्देश्य",
+            obj_1_title: "1. दुर्घटनाओं से बचाव",
+            obj_1_desc: "सक्रिय कार्यस्थलों पर शारीरिक चोटों से बचाव और रोकथाम सुनिश्चित करना।",
+            obj_2_title: "2. कर्मचारियों का स्वास्थ्य",
+            obj_2_desc: "व्यावसायिक और पर्यावरणीय खतरों से सभी श्रमिकों की रक्षा करना।",
+            obj_3_title: "3. सुरक्षित उपकरण संचालन",
+            obj_3_desc: "भारी मशीनरी, यांत्रिक घटकों और तरल पदार्थों का सुरक्षित संचालन सुनिश्चित करना।",
+            obj_4_title: "4. सुरक्षा जागरूकता बढ़ाएं",
+            obj_4_desc: "जटिल सुरक्षा प्रक्रियाओं के बारे में कार्यबल की सतर्कता में सुधार करना।",
+            obj_5_title: "5. कानूनी मानकों का पालन",
+            obj_5_desc: "स्थानीय व्यावसायिक सुरक्षा नियमों और राष्ट्रीय कानूनों का पूरी तरह से पालन करना।",
+            obj_6_title: "6. उत्पादक वातावरण",
+            obj_6_desc: "खतरे से मुक्त, आरामदायक और उत्पादक कार्य वातावरण का निर्माण करना।",
+            loc_head: "सुरक्षा क्षेत्र चुनें (प्रति क्षेत्र 20 निर्देश)",
+            loc_total_badge: "80 नियम",
+            risk_high: "उच्च जोखिम",
+            risk_medium: "मध्यम जोखिम",
+            risk_extreme: "अत्यधिक जोखिम",
+            loc_kilang_title: "विनिर्माण संयंत्र",
+            loc_kilang_desc: "लोटो (LOTO) दिशानिर्देश, पावर ड्राइव नियंत्रण, स्वचालित सेंसर, उच्च दबाव गैस सुरक्षा।",
+            loc_pembinaan_title: "निर्माण क्षेत्र",
+            loc_pembinaan_desc: "फुल-बॉडी फॉल हार्नेस, मचान निरीक्षण, भारी क्रेन कार्य, भूस्खलन की निगरानी।",
+            loc_bengkel_title: "ऑटो कार्यशाला",
+            loc_bengkel_desc: "हाइड्रोलिक होइस्ट, तरल रिसाव प्रबंधन, आग वेल्डिंग, लेड-एसिड बैटरी अलगाव।",
+            loc_perladangan_title: "वृक्षारोपण और कृषि",
+            loc_perladangan_desc: "रासायनिक कीटनाशकों का छिड़काव, ट्रैक्टर संचालन, कठिन एटीवी सवारी, मौसम जोखिम।",
+            read_guide: "20 मुख्य नियम पढ़ें",
+            general_h2: "20 सामान्य सुरक्षा नियम",
+            general_sub: "सुरक्षा बेसलाइन बनाए रखने के लिए अनिवार्य व्यक्तिगत सुरक्षा मानदंड।",
+            sidebar_settings_title: "प्रदर्शन वरीयताएँ",
+            font_label: "फ़ॉन्ट का आकार",
+            font_small: "छोटा",
+            font_large: "बड़ा",
+            theme_label: "कलर थीम मोड",
+            theme_light: "उज्ज्वल / पेशेवर",
+            theme_dark: "डार्क / तकनीकी",
+            sidebar_bookmark_title: "बुकमार्क",
+            bookmark_empty: "वर्तमान में कोई सुरक्षा निर्देश बुकमार्क नहीं किया गया है।",
+            clear_bookmarks: "सभी बुकमार्क हटाएं",
+            search_placeholder: "सुरक्षा निर्देश खोजें...",
+            search_placeholder_mob: "खोजें...",
+            qr_modal_title: "क्यूआर मोबाइल एक्सेस",
+            qr_modal_desc: "सक्रिय कार्य क्षेत्रों में काम करने वाले श्रमिकों के मोबाइल फोन पर सीधे नियम लागू करने के लिए स्कैन करें।",
+            print_qr_btn: "सुरक्षा स्टिकर प्रिंट करें",
+            sim_badge: "इन-बिल्ट मोबाइल सिम्युलेटर",
+            sim_title: "लाइव मोबाइल डिस्प्ले स्क्रीन का परीक्षण करें",
+            sim_desc: "एक औद्योगिक ऐप डेवलपर के रूप में, आप अपने डेस्कटॉप के साथ-साथ स्मार्ट फोन उपकरणों पर भी इसका परीक्षण कर सकते हैं।",
+            sim_toggle_btn: "मोबाइल सिम्युलेटर दिखाएं / छिपाएं",
+            listen: "ऑडियो सुनें",
+            saved: "सुरक्षित",
+            save: "सहेजें",
+            open_info: "विवरण खोलें",
+            close_info: "विवरण बंद करें",
+            close_section: "बंद करें और वापस जाएं"
+        },
+        id: {
+            app_status: "Sistem Keselamatan Aktif",
+            hero_title: "Papan Panduan Keselamatan Industri Pintar",
+            hero_subtitle: "Platform kontrol inklusif yang memandu pabrik, area konstruksi, bengkel mobil, serta sektor perkebunan dan pertanian menuju target nir-kecelakaan.",
+            explore_btn: "Mulai Jelajahi Lokasi",
+            general_btn: "20 Panduan Umum K3",
+            obj_title: "Tujuan Keselamatan Industri",
+            obj_1_title: "1. Cegah Kecelakaan",
+            obj_1_desc: "Secara proaktif mencegah dan menghindari cedera fisik di lokasi kerja aktif.",
+            obj_2_title: "2. Lindungi Kesehatan",
+            obj_2_desc: "Melindungi semua pekerja dari bahaya penyakit akibat kerja dan polusi lingkungan.",
+            obj_3_title: "3. Operasional Alat Aman",
+            obj_3_desc: "Memastikan alat berat, mesin mekanis, dan zat kimia cair dioperasikan dengan aman.",
+            obj_4_title: "4. Tingkatkan Kesadaran",
+            obj_4_desc: "Meningkatkan kewaspadaan pekerja mengenai prosedur operasional standar K3.",
+            obj_5_title: "5. Kepatuhan Regulasi",
+            obj_5_desc: "Mematuhui sepenuhnya undang-undang keselamatan kerja nasional dan peraturan setempat.",
+            obj_6_title: "6. Lingkungan Kerja Sehat",
+            obj_6_desc: "Membangun lingkungan kerja yang bebas bahaya, nyaman, sehat, dan produktif.",
+            loc_head: "Pilih Sektor Keselamatan (20 Panduan Per Lokasi)",
+            loc_total_badge: "80 Pedoman Khusus",
+            risk_high: "Risiko Tinggi",
+            risk_medium: "Risiko Sedang",
+            risk_extreme: "Risiko Ekstrem",
+            loc_kilang_title: "Pabrik Manufaktur",
+            loc_kilang_desc: "Pedoman LOTO, pelindung transmisi mesin, sensor otomatis, penanganan tabung gas bertekanan.",
+            loc_pembinaan_title: "Situs Konstruksi",
+            loc_pembinaan_desc: "Alat penahan jatuh full-body, perancah scaffolding, pengoperasian alat berat kren, cegah longsor.",
+            loc_bengkel_title: "Bengkel Mobil",
+            loc_bengkel_desc: "Pengunci dongkrak hidrolik, penanganan tumpahan oli pelumas, pengelasan gas, perawatan asam baterai.",
+            loc_perladangan_title: "Perkebunan & Pertanian",
+            loc_perladangan_desc: "Penyemprotan pestisida kimia, kemudi traktor tanah, rute ATV off-road, sengatan panas cuaca.",
+            read_guide: "20 Pedoman Utama",
+            general_h2: "20 Panduan Keselamatan Umum K3",
+            general_sub: "Standar dasar keselamatan kerja wajib individu guna menjamin keamanan optimal.",
+            sidebar_settings_title: "Pengaturan Tampilan",
+            font_label: "Ukuran Teks",
+            font_small: "Kecil",
+            font_large: "Besar",
+            theme_label: "Mode Kontras Warna",
+            theme_light: "Terang / Profesional",
+            theme_dark: "Gelap / Teknis",
+            sidebar_bookmark_title: "Penanda Buku",
+            bookmark_empty: "Belum ada panduan keselamatan yang disimpan saat ini.",
+            clear_bookmarks: "Bersihkan Semua",
+            search_placeholder: "Cari panduan keselamatan...",
+            search_placeholder_mob: "Cari panduan...",
+            qr_modal_title: "QR Akses Telepon & Lapangan",
+            qr_modal_desc: "Pindai kode untuk membagikan panduan SAFER PRO langsung ke telepon genggam pekerja di lapangan aktif.",
+            print_qr_btn: "Cetak Stiker Pelekat Telepon K3",
+            sim_badge: "Simulator Ponsel Terbina",
+            sim_title: "Uji Tampilan Ponsel Kerja Secara Langsung",
+            sim_desc: "Sebagai pengembang aplikasi industri, Anda dapat mensimulasikan kegunaan sistem pada layar smartphone secara paralel dengan tampilan desktop Anda.",
+            sim_toggle_btn: "Tampilkan / Sembunyikan Simulator Ponsel",
+            listen: "Dengar Suara",
+            saved: "Disimpan",
+            save: "Simpan",
+            open_info: "Buka Info",
+            close_info: "Tutup Info",
+            close_section: "Tutup & Kembali"
+        }
+    };
+</script>
+
+<script>
+    // 20 General baseline guidelines translated fully
+    const dataGeneral = [
+        { icon: "fa-user-shield", risk: "high",
+          title: { ms: "Guna PPE yang Betul", en: "Wear Proper PPE", zh: "佩戴正确防护装备", hi: "उचित पीपीई पहनें", id: "Gunakan APD yang Tepat" },
+          desc: { ms: "Sentiasa pakai gogal, kasut keselamatan berpaku, dan topi keledar mengikut arahan sebelum memasuki zon industri.", en: "Always wear goggles, protective boots, and approved hard hats before stepping into operational zones.", zh: "在踏入操作区域之前，务必按章程佩戴好防冲击护目镜、防砸安全鞋和认证防坠安全帽。", hi: "सक्रिय कार्य क्षेत्रों में कदम रखने से पहले हमेशा चश्मा, सुरक्षात्मक जूते और अनुमोदित हेलमेट पहनें।", id: "Selalu kenakan kacamata pelindung, sepatu pengaman baja, dan helm berstandar sebelum memasuki area operasional." }
+        },
+        { icon: "fa-circle-exclamation", risk: "high",
+          title: { ms: "Laporkan Bahaya Serta-merta", en: "Report Hazards Immediately", zh: "立即报告安全隐患", hi: "खतरों की सूचना तुरंत दें", id: "Laporkan Bahaya Segera" },
+          desc: { ms: "Jangan abaikan kebocoran cecair, kerosakan kabel elektrik atau kerosakan jentera. Maklumkan kepada penyelia bertugas.", en: "Never ignore fluid leaks, exposed cable wiring, or machine misalignments. Warn the supervisor immediately.", zh: "切勿对液体跑冒滴漏、电线绝缘破损或机械异常振动视而不见，必须立即向上级安全员通报。", hi: "तरल रिसाव, खुले तार, या मशीनी खराबी की अनदेखी कभी न करें। तुरंत पर्यवेक्षक को सचेत करें।", id: "Jangan abaikan kebocoran zat cair, kabel terkelupas, atau kejanggalan mesin. Segera laporkan ke pengawas." }
+        },
+        { icon: "fa-door-open", risk: "extreme",
+          title: { ms: "Pastikan Laluan Kecemasan Bebas", en: "Keep Emergency Exits Clear", zh: "保持紧急通道无碍", hi: "आपातकालीन निकास खुला रखें", id: "Bebaskan Jalur Evakuasi Darurat" },
+          desc: { ms: "Pintu keluar kecemasan dan laluan tangga tidak boleh dihalang oleh barang-barang stor, palet kosong atau peralatan.", en: "Emergency exit doors and escape stairwells must never be blocked by warehouse pallets, tools, or trash.", zh: "紧急消防安全出口门以及疏散通道绝不能堆放卡板、临时工具箱或零散杂物。", hi: "आपातकालीन निकास द्वारों और निकासी सीढ़ियों को कभी भी गोदाम के पैलेट या कचरे से अवरुद्ध न करें।", id: "Pintu darurat dan koridor tangga evakuasi tidak boleh terhalang oleh tumpukan barang, palet, maupun perkakas." }
+        },
+        { icon: "fa-fire-extinguisher", risk: "medium",
+          title: { ms: "Kenali Kedudukan Pemadam Api", en: "Locate Fire Extinguishers", zh: "熟记灭火设备位置", hi: "अग्निशामक का स्थान जानें", id: "Ketahui Posisi Alat Pemadam Api" },
+          desc: { ms: "Kenal pasti kedudukan unit pemadam api terdekat dan fahami kesesuaian jenis kelas pemadam (CO2, Buih atau Serbuk).", en: "Locate the nearest extinguisher station and know when to apply Class A, B, C, or specialized CO2 extinguishers.", zh: "掌握就近灭火器的具体悬挂位置，并熟练区分干粉、泡沫及二氧化碳灭火器的适用范围。", hi: "निकटतम अग्निशामक स्टेशन का पता लगाएं और जानें कि क्लास ए, बी, सी या सीओ२ का उपयोग कब करना है।", id: "Ketahui letak tabung APAR terdekat dan pastikan Anda mengerti cara membaca jenis kelasnya (CO2, Busa, atau Bubuk)." }
+        },
+        { icon: "fa-person-falling", risk: "medium",
+          title: { ms: "Pencegahan Gelincir & Jatuh", en: "Slip, Trip & Fall Prevention", zh: "防止滑倒、绊倒和跌落", hi: "फिसलने और गिरने से बचाव", id: "Mencegah Terpeleset & Terjatuh" },
+          desc: { ms: "Bersihkan tompokan minyak di atas lantai dengan segera dan jangan biarkan tali pengikat berserakan di laluan.", en: "Wipe oily splatters instantly. Never leave plastic ties or ropes lying across active pedestrian lanes.", zh: "迅速铲除清洗地板上的润滑油脂，切勿让废旧扎带、拖拉电线横跨在人行走廊中央。", hi: "फर्श पर गिरे तेल को तुरंत साफ करें। लोगों के चलने वाले रास्तों पर कभी भी तार या रस्सियाँ न छोड़ें।", id: "Segera bersihkan tumpahan oli di lantai. Jangan biarkan tumpukan tali atau kabel melintang di jalur pejalan kaki." }
+        },
+        { icon: "fa-truck-ramp-box", risk: "medium",
+          title: { ms: "Teknik Mengangkat Beban Betul", en: "Ergonomic Lifting Technique", zh: "正确重物提拉工学", hi: "सामान उठाने की सही तकनीक", id: "Teknik Mengangkat Beban yang Benar" },
+          desc: { ms: "Sentiasa membengkokkan lutut anda semasa mahu mengangkat barang berat demi mengelakkan kecederaan otot tulang belakang.", en: "Always bend your knees and lift using your strong leg muscles rather than twisting your lower back.", zh: "提拉箱货重物时应下蹲弯曲膝盖，依靠大腿部肌肉群发力起立，严禁直接弯腰拉扯导致脊柱挫伤。", hi: "कमर में खिंचाव से बचने के लिए हमेशा घुटने मोड़कर पैरों के बल वजन उठाएं, पीठ के बल नहीं।", id: "Selalu tekuk lutut Anda dan angkat beban menggunakan tumpuan kaki, hindari membungkuk guna melindungi pinggang." }
+        },
+        { icon: "fa-plug", risk: "high",
+          title: { ms: "Pemeriksaan Keselamatan Elektrik", en: "Inspect Electrical Connections", zh: "检查强电接口连接", hi: "बिजली के उपकरणों की जांच", id: "Periksa Sambungan Listrik" },
+          desc: { ms: "Jangan sambungkan plug secara berlebihan pada soket dinding tunggal. Laporkan bau hangit elektrik luar biasa.", en: "Never overload power extension bars. Immediately report burning smells or excessive transformer heat.", zh: "严禁在单个墙壁插座上多级串联 high 功率插线板。如闻到塑胶焦糊异味，应立即切断电源。", hi: "पावर बोर्ड को ओवरलोड न करें। जलने की गंध या असामान्य हीटिंग होने पर बिजली आपूर्ति बंद कर तुरंत रिपोर्ट करें।", id: "Jangan menyambungkan beban berlebih pada stopkontak cabang. Segera laporkan bila mencium bau hangus instalasi listrik." }
+        },
+        { icon: "fa-shield", risk: "high",
+          title: { ms: "Patuhi Penghadang Mesin", en: "Respect Machine Guards", zh: "严禁擅拆传动防护罩", hi: "मशीन गार्ड का सम्मान करें", id: "Patuhi Pelindung Mesin" },
+          desc: { ms: "Jangan sesekali menanggalkan penghalang keselamatan yang menutup aci berputar atau tali sawat jentera.", en: "Never dismantle security shields protecting spinning gear teeth, conveyor belts, or cutter elements.", zh: "决不能私自拆除或跨过保护高速旋转轮轴、输送皮带或切割刀片的安全密闭合金罩罩门。", hi: "घूमते हुए गियर या कटर के पास लगे सुरक्षा गार्डों को कभी भी न हटाएं।", id: "Jangan pernah membuka penutup pelindung mekanis yang menutupi gir berputar atau sabuk transmisi jentera." }
+        },
+        { icon: "fa-ban", risk: "low",
+          title: { ms: "Tiada Gurauan Kasar di Kerja", en: "Zero Horseplay Tolerance", zh: "禁止岗位追逐打闹", hi: "कार्यस्थल पर मज़ाक न करें", id: "Dilarang Bergurau Kasar" },
+          desc: { ms: "Gurauan fizikal melampau di tempat kerja boleh mengundang kemalangan tragis berhampiran bahagian mesin aktif.", en: "Physical playing, practical jokes, or pushing colleagues near active machinery can trigger fatal injuries.", zh: "在运转设备旁进行肢体打闹、互相推搡等不理智动作极易引发高危机械绞伤惨剧。", hi: "काम के दौरान मज़ाक करना या सहयोगियों को धक्का देना गंभीर और घातक दुर्घटनाओं का कारण बन सकता है।", id: "Bercanda berlebihan atau mendorong rekan kerja di dekat mesin yang menyala dapat mengakibatkan cedera fatal." }
+        },
+        { icon: "fa-briefcase-medical", risk: "low",
+          title: { ms: "Akses Peti Kecemasan Terbuka", en: "Keep First Aid Kits Ready", zh: "保证急救药箱随时可用", hi: "प्राथमिक चिकित्सा किट सुलभ रखें", id: "Pastikan Kotak P3K Siap Pakai" },
+          desc: { ms: "Pastikan peti pertolongan cemas tidak dikunci dalam stor rahsia. Semak tarikh luput ubat secara berkala.", en: "Keep first aid cabinets unlocked and fully stocked. Replace medications before they hit expiration dates.", zh: "确保墙挂急救箱门不被加锁锁闭，内部备品齐备。定期核对碘伏、绷带等急救物品的效期。", hi: "फर्स्ट एड किट को हमेशा सुलभ रखें। दवाओं की अंतिम तिथि की नियमित जांच करें।", id: "Pastikan kotak pertolongan pertama tidak terkunci di tempat rahasia. Periksa kedaluwarsa obat secara berkala." }
+        },
+        { icon: "fa-flask", risk: "high",
+          title: { ms: "Rujuk Helaian Data SDS Kimia", en: "Consult Chemical SDS Sheet", zh: "研读化学品安全说明书(SDS)", hi: "रसायन सुरक्षा डेटा शीट (SDS) देखें", id: "Perhatikan Lembar Data SDS Kimia" },
+          desc: { ms: "Fahami tindak balas bahan kimia dan rawatan kecemasan melalui SDS sebelum memulakan aktiviti bancuhan.", en: "Study spill handling and emergency skin contact procedures in the SDS before touching volatile liquids.", zh: "在混合或倾倒挥发性有害试剂之前，务必对照阅读SDS说明书，备齐对应的防酸碱手套 and 吸附棉。", hi: "रसायनों का उपयोग करने से पहले उनके खतरों को जानने के लिए सुरक्षा डेटा शीट देखें।", id: "Pelajari prosedur penanganan tumpahan dan kontak kulit pada lembar SDS sebelum mencampur bahan kimia aktif." }
+        },
+        { icon: "fa-lock", risk: "extreme",
+          title: { ms: "Terapkan Sistem LOTO", en: "Apply LOTO Protocols", zh: "实施挂牌锁闭(LOTO)规范", hi: "लोटो (LOTO) मानकों को लागू करें", id: "Terapkan Sistem LOTO" },
+          desc: { ms: "Kunci punca kuasa elektrik utama dan letakkan kad amaran semasa proses servis mesin dilakukan oleh kru.", en: "Secure power isolation switches with physical padlocks and tags to prevent accidental equipment restart.", zh: "对设备进行清扫检修保养时，必须在动力控制柜断电并加挂多孔锁具，悬挂“有人工作，严禁合闸”警示牌。", hi: "मशीन की मरम्मत के दौरान मुख्य पावर स्विच पर ताला और चेतावनी कार्ड लगाएं ताकि कोई इसे चालू न कर सके।", id: "Matikan sakelar daya utama dengan gembok pengunci dan tag peringatan selama kru melakukan perawatan jentera." }
+        },
+        { icon: "fa-stairs", risk: "high",
+          title: { ms: "Guna Abah-Abah Keselamatan", en: "Use Safety Harness Above 2m", zh: "两米以上必系挂安全带", hi: "२ मीटर से अधिक ऊंचाई पर सुरक्षा बेल्ट", id: "Gunakan Tali Pengaman Tubuh" },
+          desc: { ms: "Sentiasa pakai tali keselamatan (full-body harness) jika ditugaskan bekerja melebihi had tinggi 2 meter.", en: "Wear an approved full-body harness connected to certified anchor points for any task above 2 meters high.", zh: "凡在基准面高差超过2米的工作台、脚手架面作业，必须系挂全身式防坠安全带并高挂低用。", hi: "२ मीटर से अधिक ऊंचाई पर काम करते समय हमेशा फॉल प्रोटेक्शन बेल्ट का उपयोग करें और उसे एंकर से बांधें।", id: "Gunakan tali pengaman tubuh penuh (full-body harness) yang dikaitkan pada jangkar stabil untuk tugas di atas 2 meter." }
+        },
+        { icon: "fa-cloud-sun", risk: "low",
+          title: { ms: "Cegah Strok Haba", en: "Prevent Heat Stroke Risks", zh: "预防现场高温中暑", hi: "हीट स्ट्रोक से बचाव", id: "Cegah Bahaya Sengatan Panas" },
+          desc: { ms: "Minum air mineral yang cukup dan ambil waktu rehat pendek di kawasan teduh jika terdedah pada cuaca terik.", en: "Stay well hydrated. Take short cool-down breaks in designated shade shelters during severe hot weather.", zh: "保持水分摄入。在酷暑季节的户外作业中，应合理安排班次，利用阴凉气雾进行工间歇息。", hi: "गर्मियों में काम करते समय पर्याप्त पानी पिएं और शरीर के तापमान को संतुलित रखने के लिए छाया में आराम करें।", id: "Jaga hidrasi tubuh dengan minum air cukup. Beristirahat sejenak di tempat teduh saat cuaca panas ekstrem." }
+        },
+        { icon: "fa-person-running", risk: "high",
+          title: { ms: "Sertai Simulasi Kecemasan", en: "Join Emergency Drill Activities", zh: "积极参与应急消防演练", hi: "निकासी अभ्यास में भाग लें", id: "Ikuti Simulasi Tanggap Darurat" },
+          desc: { ms: "Ambil bahagian dalam latihan kebakaran dan kecemasan secara serius bagi mengelakkan panik ketika hari kejadian.", en: "Treat evacuation rehearsals seriously to ensure you react properly and find safety fast in a crisis.", zh: "高度重视并认真对待厂区组织的每一次灭火和紧急逃生演习，避免危机到来时张皇失措。", hi: "निकासी अभ्यास में पूरी गंभीरता से भाग लें ताकि आपातकाल के दौरान घबराहट से बचा जा सके।", id: "Ikuti pelatihan evakuasi dengan serius agar Anda tahu jalan keluar tercepat secara tenang saat krisis nyata terjadi." }
+        },
+        { icon: "fa-screwdriver-wrench", risk: "medium",
+          title: { ms: "Pemeriksaan Alat Kerja Rosak", en: "Inspect Hand Tool Integrity", zh: "检查手工工具完整性", hi: "उपकरणों की अखंडता की जांच करें", id: "Inspeksi Kelayakan Alat Kerja" },
+          desc: { ms: "Jangan sesekali mengguna pemutar skru dengan pemegang pecah atau sepana yang longgar geliginya.", en: "Never operate tools with damaged insulation handles, cracked grips, or loose socket gears.", zh: "严禁使用手柄带有裂纹绝缘套、刀口缺损或棘轮失效的手动工具进行敲击撬抬。", hi: "टूटे हुए हैंडल वाले पेचकश या ढीले रिंच का उपयोग न करें। उन्हें तुरंत बदलें。", id: "Jangan pernah memakai obeng dengan gagang pecah atau kunci inggris yang longgar ulirnya." }
+        },
+        { icon: "fa-soap", risk: "low",
+          title: { ms: "Kekalkan Higieniti Diri", en: "Maintain Good Workspace Hygiene", zh: "保持工位及个人清洁", hi: "स्वच्छता बनाए रखें", id: "Jaga Higienitas Area Kerja" },
+          desc: { ms: "Sentiasa basuh tangan menggunakan sabun sebelum makan untuk melenyapkan habuk kimia industri berbahaya.", en: "Always scrub your hands clean before eating to remove toxic grease, metals, or hazardous dust.", zh: "进食餐前必须使用去石粉洗手膏、洗手液彻底清洗双手，洗净油垢及有害粉尘残留。", hi: "भोजन करने से sebelum हमेशा हाथों को अच्छी तरह धोएं ताकि रासायनिक धूल या हानिकारक तत्व साफ हो सकें।", id: "Biasakan mencuci tangan menggunakan sabun sebelum makan guna menghilangkan sisa minyak atau debu kimia berbahaya." }
+        },
+        { icon: "fa-bed", risk: "low",
+          title: { ms: "Pantau Tahap Letih Badan", en: "Monitor Body Fatigue Levels", zh: "合理监控个人疲劳程度", hi: "शरीर की थकान पर नजर रखें", id: "Pantau Batas Kelelahan Fisik" },
+          desc: { ms: "Keletihan mengurangkan kadar fokus tindak balas. Beritahu rakan sepasukan sekiranya mula hilang kawalan diri.", en: "Exhaustion delays decision making and physical response times. Notify safety teams if you feel too drowsy.", zh: "重度疲劳会严重干扰人体的条件反射速度。如夜班时困意难支，应主动申请轮换休整。", hi: "थकावट से ध्यान भंग होने का खतरा रहता है। यदि अत्यधिक थकान महसूस हो तो पर्यवेक्षक को सूचित करें।", id: "Kelelahan menurunkan kecepatan reaksi motorik. Informasikan ke tim jika Anda merasa mengantuk berat." }
+        },
+        { icon: "fa-shield-heart", risk: "medium",
+          title: { ms: "Lapor Kejadian Nyaris Celaka", en: "Log Near-Miss Incidents", zh: "积极提报虚惊未遂事件", hi: "नियर-मिस घटनाओं की रिपोर्ट करें", id: "Laporkan Kejadian Nyaris Celaka" },
+          desc: { ms: "Laporkan kejadian bahaya terselamat (near-miss) supaya pengubahsuaian tapak boleh dilaksanakan.", en: "Log close-calls or near-misses so remedial actions can prevent severe accidents on subsequent shifts.", zh: "发现险些伤人的“虚惊事件”应立即在班组群内提报，排查潜在盲区以防演变成大祸。", hi: "नियर-मिस घटनाओं को तुरंत दर्ज करें ताकि भविष्य में होने वाले गंभीर हादसों को समय रहते रोका जा सके।", id: "Catat kejadian hampir celaka agar tindakan perbaikan bisa segera diterapkan untuk menghindari kecelakaan fatal." }
+        },
+        { icon: "fa-scale-balanced", risk: "medium",
+          title: { ms: "Patuhi Undang-undang K3", en: "Abide by Local OSHA Rules", zh: "全面尊崇职业健康安全法", hi: "ओशा (OSHA) कानूनों का पालन करें", id: "Patuhi Peraturan K3 Nasional" },
+          desc: { ms: "Tahu undang-undang keselamatan dan kesihatan pekerjaan kilang bagi melahirkan suasana produktif.", en: "Familiarize yourself with legal workplace safety standards to guarantee continuous accident-free operations.", zh: "自觉研读学习国家安全生产法及工伤保险条例，以法律手段指导日常标准化安全作业行为。", hi: "कार्यालय सुरक्षा दिशानिर्देशों को पूरी तरह समझें ताकि दुर्घटना मुक्त कार्य सुनिश्चित किया जा सके।", id: "Pahami hak dan kewajiban K3 Anda sesuai undang-undang ketenagakerjaan demi keselamatan bersama." }
+        }
+    ];
+</script>
+
+<script>
+    // Synthesis database to store exactly 20 highly specific guidelines per active location (4 sectors)
+    const dataLocations = {
+        kilang: [
+            {
+                title: { ms: "Had Laju Kenderaan Forklift 5km/j", en: "Forklift Speed Limit 5km/h Maximum", zh: "厂区内叉车限速5公里/小时", hi: "फोर्कलिफ्ट गति सीमा 5 किमी/घंटा", id: "Batas Kecepatan Forklift Maksimun 5km/j" },
+                desc: { ms: "Sentiasa pandu jentera pengangkat forklift di bawah had 5km/j dalam zon operasi pengeluaran bagi mengelakkan rempuhan fizikal pekerja.", en: "Ensure forklift speed remains under 5km/h inside active production lanes to prevent crushing hazards.", zh: "在生产作业线附近，必须将叉车时速控制在5公里以下，全面规避人车碰撞险情。", hi: "उत्पादन लाइनों के भीतर फोर्कलिफ्ट की गति को 5 किमी/घंटा से कम रखना अनिवार्य है ताकि दुर्घटनाओं से बचा जा सके।", id: "Pastikan kecepatan forklift tetap berada di bawah 5km/j dalam koridor produksi guna menghindari tabrakan pekerja." }
+            },
+            {
+                title: { ms: "Kunci Prosedur LOTO Semasa Baiki Mesin", en: "Strict Lockout Tagout Protocols", zh: "设备维护必须执行挂牌上锁(LOTO)", hi: "मरम्मत के दौरान कड़ा लोटो प्रोटोकॉल", id: "Prosedur Penguncian LOTO Ketat saat Servis" },
+                desc: { ms: "Putuskan sambungan kuasa dan kunci suis elektrik utama menggunakan gembok pad fizikal berlabel sebelum kru memasuki jentera.", en: "Cut the main energy sources and lock with unique padlocks before maintenance crews step inside heavy stampers.", zh: "任何大修维护前，必须锁定动力开关并挂设警示锁具，防范设备意外启动伤人。", hi: "मशीनरी में प्रवेश करने से पहले मुख्य बिजली स्रोतों को काटें और उन्हें व्यक्तिगत तालों से सुरक्षित करें।", id: "Putuskan sumber daya utama dan gembok sakelar elektrik utama menggunakan pad pengunci berlabel sebelum kru masuk." }
+            },
+            {
+                title: { ms: "Zon Kebisingan Memerlukan Ear-Muff", en: "Double Hearing Protection in Noise Zones", zh: "高噪声岗位强制双重佩戴防噪耳罩", hi: "शोर वाले क्षेत्रों में कान की सुरक्षा", id: "Alat Pelindung Telinga Area Kebisingan" },
+                desc: { ms: "Kawasan dengan tahap bunyi melebihi 85 desibel memerlukan semua kru memakai ear-muff demi mencegah pekak pekerjaan.", en: "Decibel levels exceeding 85dB require certified ear-muffs to avoid permanent occupational hearing loss.", zh: "分贝值超过85分贝的区域，所有工人必须佩戴防噪耳塞耳罩，预防职业病聋。", hi: "85 डेसिबल से अधिक शोर वाले स्थानों में बहरेपन से बचने के लिए सुरक्षात्मक ईयर-मफ का उपयोग करें।", id: "Gunakan sumbat telinga bersertifikat di area bising di atas 85 desibel guna mencegah kerusakan pendengaran kerja." }
+            },
+            {
+                title: { ms: "Perisai Haba Suhu Relau Pembakar", en: "Furnace Thermal Radiation Shielding", zh: "熔炼炉外围强制隔热屏障保护", hi: "भट्टी से सुरक्षा कवच", id: "Pelindung Panas Radiasi Tungku" },
+                desc: { ms: "Pastikan panel pelindung haba reflektif diletakkan di sekeliling relau pembakar cair panas bagi mengurangkan kecederaan lecur kulit.", en: "Reflective heat shields must surround molten metal furnaces to prevent ambient thermal radiation burns.", zh: "熔炼钢水炉外侧必须设隔热反射金属板，阻挡超高温热辐射灼伤周围人员。", hi: "पिघली हुई धातु की भट्टियों के आसपास थर्मल शील्ड लगाना सुनिश्चित करें ताकि गंभीर जलन से बचा जा सके।", id: "Pastikan dinding pelindung reflektif panas terpasang di sekitar tungku peleburan logam cair agar kulit tidak melepuh." }
+            },
+            {
+                title: { ms: "Penyedut Ekzos Wasap Toksik Solder", en: "Exhaust Systems for Solder toxic fumes", zh: "焊接岗位强制配置局部烟尘净化吸气臂", hi: "जहरीले धुएं के लिए निकास प्रणाली", id: "Sistem Pembuangan Gas Beracun Solder" },
+                desc: { ms: "Saluran pengudaraan lokal hendaklah diletakkan betul-betul di zon kimpalan mikro komponen bagi menyedut wasap plumbum bertoksik.", en: "Position high-vacuum extractor arms directly over soldering pins to filter inhalation of toxic leaded smoke.", zh: "精密贴片锡焊点上方必须架设高真空吸烟风机，滤除有害的铅锡微小悬浮颗粒烟雾。", hi: "जहरीले लेड-धुएं को अंदर जाने से रोकने के लिए सोल्डरिंग स्टेशनों पर वैक्यूम निकास स्थापित करें।", id: "Saluran isap bertekanan tinggi diletakkan tepat di titik penyolderan untuk membuang partikel timbal berbahaya." }
+            },
+            {
+                title: { ms: "Zon Sensor Lengan Robotik Automatik", en: "Light Curtain Sensors on Robotic Cells", zh: "自动机器人工作区加装安全光幕传感器", hi: "रोबोटिक क्षेत्रों में लाइट कर्टेन सेंसर", id: "Sensor Tirai Cahaya Pengaman Lengan Robot" },
+                desc: { ms: "Tirai lampu inframerah mestilah aktif untuk mematikan robot secara automatik jika terdapat pekerja melintasi zon merah.", en: "Infrared light curtains must shut down robotic arms instantly if an employee breaks the safety perimeter boundary.", zh: "工业机器人作业范围边界必须铺设红外光幕，一有人体侵入，机械臂需瞬间刹车停机。", hi: "यदि कोई श्रमिक रोबोटिक क्षेत्र की सीमा में प्रवेश करता है, तो रोबोट की बिजली तुरंत बंद होनी चाहिए।", id: "Tirai sensor inframerah harus aktif guna mematikan pergerakan robot saat mendeteksi tubuh pekerja lewat." }
+            },
+            {
+                title: { ms: "Penggunaan Gelang Anti-Statik ESD", en: "Mandatory ESD Grounding Wriststraps", zh: "防静电电子车间必须佩戴接地腕带", hi: "ईएसडी एंटी-स्टेटिक ग्राउंडिंग रिस्टबैंड", id: "Penggunaan Gelang Pembumian ESD" },
+                desc: { ms: "Pekerja pemasangan cip elektronik sensitif wajib memakai gelang ESD yang dibumikan bagi mencegah letupan cas statik.", en: "Micro-electronics assembly lines require grounded ESD straps to neutralize electric charges.", zh: "在芯片精密组装流水线上，工人必须佩戴软接地防静电手环，防范高压静电击穿核心元器件。", hi: "संवेदनशील इलेक्ट्रॉनिक चिप्स के निर्माण में स्थैतिक बिजली को बेअसर करने के लिए ईएसडी स्ट्रैप पहनें।", id: "Pekerja perakitan komponen mikroelektronika wajib memakai gelang antistatis ESD yang terhubung dengan ground." }
+            },
+            {
+                title: { ms: "Penggunaan Habuk Kayu Pembersih Minyak", en: "Oil Absorbent Clay in Machining Shops", zh: "金属切削区机油溢漏铺设吸油棉与沙粉", hi: "तेल सोखने वाली मिट्टी का उपयोग", id: "SOP Penggunaan Serbuk Penyerap Oli" },
+                desc: { ms: "Tumpahan minyak hidraulik dari mesin pemotong CNC mestilah ditaburi pasir atau habuk penyerap khas secara serta-merta.", en: "Hydraulic leaks from CNC lathe machines must be isolated with dry absorbent clay clay powder.", zh: "数控机床周边渗漏的液压导轨油必须立刻倾倒锯末、专用防滑泥或吸油棉进行彻底清理。", hi: "मशीनों से रिसने वाले तेल पर तुरंत सोखने वाली बालू या पाउडर फैलाएं ताकि लोग फिसलने से बच सकें।", id: "Kebocoran cairan hidrolik CNC harus dikeringkan segera menggunakan serbuk gergaji atau tanah liat penyerap." }
+            },
+            {
+                title: { ms: "Penghadang Logam Mata Pisau Pemotong", en: "Physical Blade Guards on Shearing Machinery", zh: "重型剪板机前侧配置固定钢质防护栏", hi: "ब्लेड सुरक्षा गार्ड का उपयोग", id: "Pelindung Fisik Bilah Pisau Pemotong" },
+                desc: { ms: "Jangan kendalikan mesin pemotong logam sekiranya penghadang keluli pelindung jari tidak ditutup dengan selamat.", en: "Never run slicing machines without interlocking physical guards in front of the high-speed heavy cutting edges.", zh: "操作剪切机或冲压机前，严禁拆卸刀刃前侧的钢指物理防护网，防止手指绞入剪切。", hi: "सुरक्षात्मक धातु गार्ड के बिना किसी भी धातु काटने वाली मशीन का उपयोग कदापि न करें।", id: "Jangan operasikan mesin potong pelat tanpa kisi pelindung baja terpasang sempurna di depan bilah tajam." }
+            },
+            {
+                title: { ms: "Jaring Pengaman Bawah Jalur Konveyor", en: "Under-Conveyor Net Protections", zh: "悬空输送线下方敷设高拉力防坠安全网", hi: "कन्वेयर बेल्ट सुरक्षा जाल", id: "Jaring Baja Penahan Bawah Konveyor" },
+                desc: { ms: "Pasang jaring dawai keluli di bawah konveyor gantung untuk menampung kotak barang berat yang mungkin jatuh terpeleset.", en: "Secure structural wire nets beneath overhead package systems to safeguard technicians walking below.", zh: "架空重物传送带的下方必须拉设合格的受重防护不锈钢网，防止运转物料下落击伤过路工人。", hi: "ओवरहेड कन्वेयर सिस्टम के नीचे सुरक्षात्मक लोहे की जाली लगाएं ताकि सामान गिरने से नीचे लोग सुरक्षित रहें।", id: "Pasang jaring-jaring baja di bawah konveyor overhead guna menahan kemasan berat yang berisiko jatuh bebas." }
+            },
+            {
+                title: { ms: "Topeng Penapis Habuk N95 Kilang Semen", en: "High Filtration Respirators for Dust", zh: "水泥装车车间强制佩戴高效电动防尘口罩", hi: "धूल वाले क्षेत्रों में रेस्पिरेटर मास्क", id: "Masker Respirator Filter Debu Kilang" },
+                desc: { ms: "Semasa menguruskan bahan mentah serbuk silika atau semen, pemakaian topeng penapis gred industri adalah mandatori.", en: "Industrial silica handling areas require double-sealed respiratory filters to combat chronic lung silicosis.", zh: "在散装水泥、矿石磨粉及硅石料加工车间内，操作工必须佩戴高等级过滤型活性炭口罩。", hi: "सिलिका या सीमेंट पाउडर के साथ काम करते समय फेफड़ों की गंभीर बीमारियों से बचने के लिए रेस्पिरेटर पहनें।", id: "Kru penanganan semen curah atau pasir kuarsa wajib menggunakan masker respirator N95 penahan silika." }
+            },
+            {
+                title: { ms: "Ujian Butang Kecemasan Bulanan", en: "Monthly Emergency Stop Buttons Testing", zh: "机器上的红色“急停”拉绳与按钮月度点检", hi: "इमरजेंसी स्टॉप बटन का मासिक परीक्षण", id: "Uji Fungsional Tombol Emergency Stop" },
+                desc: { ms: "Semua butang merah Emergency Stop pada baris pembuatan mesti diuji sebulan sekali oleh juruteknik elektrik kilang.", en: "All crimson shut-off buttons along production assemblies must undergo diagnostic trip-tests every 30 days.", zh: "生产线两端的红色大蘑菇头应急停机按钮，必须由动力车间每月实施模拟断电触发测试。", hi: "उत्पादन लाइनों पर लगे लाल आपातकालीन शट-ऑफ बटनों का हर महीने परीक्षण किया जाना आवश्यक है।", id: "Setiap tombol darurat merah di sepanjang lini mesin harus diuji fungsi pemutus dayanya setiap bulan." }
+            },
+            {
+                title: { ms: "Sempadan Had Selamat Kren Overhead", en: "Overhead Crane Red Exclusion Boundaries", zh: "车间行车天吊重物下方设置投影警示红线", hi: "ओवरहेड क्रेन सुरक्षा नियम", id: "Batas Eksklusi Jangkauan Kren Siling" },
+                desc: { ms: "Tandakan sempadan lampu laser merah di lantai apabila kren gantung sedang mengangkut bahan acuan besi berat.", en: "Project red exclusion laser grids on workshop floors while overhead gantries transfer heavy industrial molds.", zh: "当天车起吊超吨级模具时，必须在地板上投射红外激光警戒框，严禁无关人员进入投影区。", hi: "जब क्रेन भारी सामान उठा रही हो, तो नीचे फर्श पर लाल लेजर लाइन बनाएं और वहां से दूरी बनाए रखें。", id: "Sorotkan garis laser merah ke lantai bengkel ketika kren atas sedang mengangkat komponen cetakan baja." }
+            },
+            {
+                title: { ms: "Rantai Tabung Gas Bertekanan Tinggi", en: "Chain restraints for High Pressure Cylinders", zh: "高压氧气乙炔气瓶必须直立并套铁链防倒", hi: "गैस सिलेंडरों को चैन से बांधना", id: "Rantai Gantung Pengaman Tabung Gas" },
+                desc: { ms: "Pastikan semua silinder gas asetilena dan oksigen disimpan berdiri tegak dan diikat kemas dengan rantai besi berat.", en: "Keep all pressurized oxygen/gas tanks upright and locked inside safety chains to prevent valve rupture rockets.", zh: "焊接室内的气割氧气气瓶、高压乙炔储气瓶必须保持立放，并外套金属防撞链扣紧在墙上。", hi: "विस्फोट से बचने के लिए सभी ऑक्सीजन और गैस सिलेंडरों को चेन की मदद से हमेशा सीधा खड़ा रखें।", id: "Pastikan tabung gas oksigen dan asetilen diikat erat dengan rantai logam pada rangka tegak guna mencegah benturan." }
+            },
+            {
+                title: { ms: "Lampu Penunjuk Amber Berputar Kenderaan", en: "Rotating Warning Amber Lights on AGVs", zh: "场内智能运输车(AGV)强制加装黄色爆闪灯", hi: "एम्बर चेतावनी रोटरी लाइट", id: "Lampu Rotary Amber Kendaraan Logistik" },
+                desc: { ms: "Semua kenderaan pandu automatik (AGV) atau forklift mesti dilengkapi lampu berpusing amber aktif semasa bergerak.", en: "Every automatic guided vehicle and industrial buggy must emit active rotating warning amber flashes.", zh: "车间内行驶的所有AGV小车和拖车，必须安装运转中的橙黄色爆闪灯，提醒路人躲避。", hi: "सभी स्वचालित वाहनों पर चलते समय चमकने वाली एम्बर चेतावनी बत्तियाँ लगी होनी अनिवार्य हैं।", id: "Setiap kendaraan logistik otomatis (AGV) wajib menyalakan lampu putar amber aktif saat berjalan." }
+            },
+            {
+                title: { ms: "Had Muatan Maksimum Rak Tinggi", en: "Maximum Weight Limits on Storage Racks", zh: "高位重型仓储货架明确标示最大静载吨位", hi: "भंडारण रैक की अधिकतम वजन सीमा", id: "Batas Beban Maksimum Rak Gudang" },
+                desc: { ms: "Jangan letakkan beban barangan melebihi had berat rak tinggi demi mengelakkan keruntuhan struktur gudang.", en: "Exceeding marked structural tonnage capacities on high pallet racking can trigger immediate warehouse collapse.", zh: "重型货架各层必须喷刷最大承载力（如吨位标示），严禁违规超重码放卡板物资。", hi: "गोदामों में भंडारण रैक पर निर्धारित वजन सीमा से अधिक सामान लोड न करें ताकि वे गिर न सकें।", id: "Dilarang memuat barang melebihi kapasitas tonase pada rak palet tinggi karena dapat merobohkan gudang." }
+            },
+            {
+                title: { ms: "Pakaian Kalis Api Kimpalan Logam", en: "Fire-Resistant Melting Aprons", zh: "冶炼浇注工段必须配戴抗热辐射真皮围裙", hi: "फायर-रेसिस्टेंट रासायनिक सूट", id: "Apron Kulit Kalis Api Peleburan" },
+                desc: { ms: "Pekerja pemutus kepingan logam mestilah memakai apron kulit kalis haba dan lengan baju panjang bagi menyekat percikan api.", en: "Foundry pouring crews must wear long-sleeved fire-retardant leathers to withstand sudden splash drops.", zh: "操作金属熔融浇筑、切割喷渣作业时，必须穿着防刺、厚实的真皮防烧伤防护皮服。", hi: "पिघली हुई धातु के पास काम करने वाले श्रमिकों को आग प्रतिरोधी चमड़े के एप्रन पहनना अनिवार्य है।", id: "Pekerja peleburan wajib mengenakan apron kulit tebal serta sarung tangan tahan radiasi api panas ekstrem." }
+            },
+            {
+                title: { ms: "Sijil PMA Kelayakan Jentera Berdaftar", en: "Valid PMA Machinery Safety Certificates", zh: "压力容器及压力表管道必须具备特检合格绿证", hi: "मशीनरी सुरक्षा योग्यता प्रमाण पत्र", id: "Sertifikasi Kelayakan Jentera PMA Aktif" },
+                desc: { ms: "Sahkan mesin dandang wap mempunyai pelekat kelulusan PMA yang sah daripada pihak berkuasa jabatan keselamatan.", en: "Ensure steam boiler systems retain up-to-date pressure vessels certifications approved by inspection departments.", zh: "大功率工业蒸汽锅炉等特种设备，面板上必须张贴由国家特种监督局出具并在效期内的检定绿牌。", hi: "जांचें कि स्टीम बॉयलर जैसे उच्च-दबाव वाले उपकरणों के पास वैध सुरक्षा प्रमाण पत्र मौजूद हैं।", id: "Sertifikasi bejana tekan dan ketel uap PMA wajib diperiksa dan diperbarui berkala oleh otoritas terkait." }
+            },
+            {
+                title: { ms: "Bilik Pengecas Bateri Berudara Keluar", en: "Exhaust Ventings inside Battery Rooms", zh: "蓄电池充电机房架设大风量防爆轴流风机", hi: "बैटरी कमरों में पर्याप्त वेंटिलेशन", id: "Saluran Udara Khusus Ruang Pengisian Aki" },
+                desc: { ms: "Pasang kipas pengekstrakan kalis letupan dalam bilik pengecasan bateri untuk menghakis himpunan gas hidrogen.", en: "Explosion-proof continuous exhaust fans must remove volatile hydrogen buildup from charger zones.", zh: "大容量蓄电池充电间内部必须配置常开的防爆排风机，防止充放电过程中氢气积聚引发重大爆炸事故。", hi: "बैटरी चार्जिंग वाले कमरों में गैसों को बाहर निकालने के लिए विस्फोट-रोधी वेंटिलेशन पंखे लगाएं।", id: "Pasang blower isap antikemercikan api di ruang pengisian aki guna membuang akumulasi gas hidrogen mudah meledak." }
+            },
+            {
+                title: { ms: "Pengezonan Jalur Kuning Pejalan Kaki", en: "Yellow Lane Demarcations on Floors", zh: "主干道路面划设清晰的反光防滑黄漆走廊", hi: "फर्श पर पीली सुरक्षा लाइनें", id: "Markah Garis Kuning Jalur Pejalan Kaki" },
+                desc: { ms: "Gariskan zon berjalan kaki pekerja dengan cat kuning khas bagi memisahkannya dari laluan jentera forklift aktif.", en: "Paint bright, reflective yellow paths on manufacturing floors to isolate employee traffic from machinery routes.", zh: "厂房通道两侧必须涂刷明亮黄色油漆边线，划设专用的斑马线，实现机车和人员安全分流。", hi: "कारखानों के फर्श पर पैदल चलने वाले रास्तों को पीली लाइनों से अलग करें ताकि फोर्कलिफ्ट वाहनों से दूरी बनी रहे।", id: "Cat permukaan lantai pabrik dengan marka jalur pejalan kaki kuning tebal guna memisahkan dari rute logistik forklift." }
+            }
+        ],
+        pembinaan: [
+            {
+                title: { ms: "Kait Ganda Abah-Abah Atas Ketinggian 2m", en: "Double Lanyard Harness Above 2m Heights", zh: "两米以上临边高处作业强制双挂钩全身带", hi: "२ मीटर से अधिक ऊंचाई पर डबल हार्नेस", id: "Kait Ganda Tali Jiwa Di Atas 2 meter" },
+                desc: { ms: "Sentiasa sangkutkan kedua-dua penyambung abah-abah badan penuh pada tempat kukuh apabila bekerja melebihi ketinggian 2 meter.", en: "Secure both anchor hooks of full-body harnesses to solid static structures during metal framing works.", zh: "在高空搭设铁架等超过两米的位置作业，必须将安全带双挂钩高挂低用连接在主钢梁上。", hi: "२ मीटर से अधिक ऊंचाई पर काम करते समय हमेशा दोहरे हुक वाले फुल-बॉडी सेफ्टी बेल्ट को मजबूत बीम से बांधें।", id: "Selalu tambatkan kedua kait safety harness penuh pada titik jangkar solid saat bertugas di ketinggian di atas 2 meter." }
+            },
+            {
+                title: { ms: "Tag Kelulusan Hijau Perancah Scaffolding", en: "Green Inspection Tags for Scaffolding Use", zh: "钢管脚手架验收合格后必须悬挂绿牌", hi: "मचान के लिए ग्रीन सेफ्टी टैग", id: "Tag Hijau Inspeksi Perancah Layak Pakai" },
+                desc: { ms: "Jangan memanjat perancah besi melainkan terdapat tag hijau sah bertarikh menunjukkan pemeriksaan telah diselesaikan.", en: "Never step on metallic scaffoldings unless a valid green safety tag signed by competent inspectors is displayed.", zh: "脚手架搭设完毕后必须经专职安检员核实承重、拉结构件无误并挂设绿牌后方能踏上施工。", hi: "निरीक्षण के बाद केवल वही मचान सीढ़ियां चढ़ें जिन पर 'लायक' का हरा टैग लगा हो।", id: "Dilarang memanjat scaffolding besi kecuali telah dipasangi tag kelayakan hijau berparaf petugas." }
+            },
+            {
+                title: { ms: "Topi Keledar Isolasi Elektrik Kelas E", en: "Class E Dielectric Hard Hats Mandatory", zh: "强电线路作业电工佩戴Class E防触电帽", hi: "बिजली प्रतिरोधी सुरक्षा हेलमेट", id: "Helm Pengaman Tahan Listrik Kelas E" },
+                desc: { ms: "Kru elektrikal di tapak mestilah memakai topi keselamatan Kelas E yang diuji kalis renjatan elektrik voltan tinggi.", en: "Power installation personnel must wear Class E insulated safety hats certified up to 20,000V potentials.", zh: "在强电箱及外网架线区域，作业人员必须佩戴Class E等级防高压电弧、耐绝缘安全帽。", hi: "बिजली का काम करने वाले श्रमिकों को उच्च वोल्टेज से बचने के लिए बिजली प्रतिरोधी हेलमेट पहनना चाहिए।", id: "Gunakan helm konstruksi Kelas E yang mampu menahan rambatan tegangan tinggi bagi kru instalasi listrik." }
+            },
+            {
+                title: { ms: "Kasut Boot Tapak Plat Keluli Anti-Paku", en: "Steel Sole Safety Boots against Puncture", zh: "现场严禁穿着平底鞋且安全鞋须防铁钉刺穿", hi: "लोहे के मलबे से बचने वाले जूते", id: "Sepatu Boot Konstruksi Tapak Pelat Baja" },
+                desc: { ms: "Kasut kerja anda wajib mempunyai pelindung keluli di muncung kaki dan pelat besi di tapak bagi menahan tusukan paku karat.", en: "Safety footwear must incorporate anti-perforation steel midsole plates to block protruding nails on wood.", zh: "施工现场地面碎钉密布，工人必须穿着底盘内嵌防弹钢板或复合防刺穿材料的防扎安全鞋。", hi: "पैरों में जंग लगे कीलों को घुसने से रोकने के लिए केवल स्टील-सोल वाले सुरक्षा जूते ही पहनें।", id: "Wajib kenakan sepatu keselamatan bersol pelat baja guna menahan tusukan paku karat atau potongan kawat tajam." }
+            },
+            {
+                title: { ms: "Zon Larangan Merayau Bawah Beban Kren", en: "No Pedestrian Zone Under Active Cranes", zh: "塔吊及汽车吊起重旋转臂下方两米禁行人", hi: "चलते हुए क्रेन के नीचे नो-गो जोन", id: "Larangan Berdiri Di Bawah Beban Kren" },
+                desc: { ms: "Jangan sekali-kali berdiri atau berjalan di bawah kawasan muatan berat yang sedang diangkat oleh kren menara tapak.", en: "Establish strict physical barriers on the ground to forbid walking directly under active crane swings.", zh: "塔吊回转大臂下方投影区内必须设置红色拉网隔离，重物吊升时，底下严禁一切逗留和通过。", hi: "जब टॉवर क्रेन भारी सामान उठा रही हो, तो उसके नीचे जाने की गलती कभी न करें।", id: "Jangan pernah berjalan atau melintas di dalam radius ayunan material berat yang diangkat oleh tower crane." }
+            },
+            {
+                title: { ms: "Topeng Penapis Habuk Silika N95 Semen", en: "Silica Dust N95 Respirators in Concrete Mix", zh: "混凝土干粉搅拌及切割强制戴N95呼吸器", hi: "सीमेंट धूल से बचाव के लिए मास्क", id: "Masker N95 Filter Silika Debu Beton" },
+                desc: { ms: "Kru pembancuh simen atau pembancuh konkrit mesti menggunakan topeng penapis N95 bagi mengelakkan penyakit paru-paru silikosis.", en: "Masonry workers pouring concrete bags require high-performance N95 respirators against airborne silica dust.", zh: "现场进行混凝土开槽切割、水泥袋干粉拌和人员，必须配备N95密封呼吸阀，阻绝吸入有害石粉。", hi: "सीमेंट डस्ट सांस के जरिए फेफड़ों को नुकसान पहुंचाती है, इसलिए मिक्सिंग के दौरान एन९५ मास्क लगाएं।", id: "Pekerja pengaduk semen curah wajib mengenakan masker N95 filter silika tinggi demi menyaring serat semen." }
+            },
+            {
+                title: { ms: "Pemasangan Jaring Penghalang Sumbing Ledge", en: "Debris Safety Catch Nets on Multi-story Ledges", zh: "多层高位建筑临边边缘架设阻燃安全接网", hi: "मलबे से बचने के लिए सुरक्षा जाल", id: "Jaring Net Pengaman Tepi Gedung Tinggi" },
+                desc: { ms: "Pasang jaring keselamatan berwarna hijau atau biru di sekeliling balkoni atau tebing bangunan tinggi bagi menahan runtuhan bata.", en: "Deploy heavy-duty mesh netting across external scaffold lines to catch falling bricks, tools or loose timber.", zh: "多层框架施工时，建筑外沿水平方向必须满铺阻燃材质防坠网，捕获掉落的碎砖木料及工具。", hi: "ऊंची इमारतों से गिरने वाली ईंटों या औजारों को रोकने के लिए दीवारों के बाहर सुरक्षात्मक जाल लगाएं।", id: "Bentangkan jaring nilon berkekuatan tinggi di sekeliling lantai bertingkat terbuka untuk menangkap serpihan material." }
+            },
+            {
+                title: { ms: "Had Kehilangan Lori Tapak Maksimum 10km/j", en: "Site Dump Trucks Speed Cap of 10km/h", zh: "重型渣土自卸卡车在工地内限速10公里", hi: "साइट पर डंपर वाहनों की गति सीमा 10 किमी", id: "Batas Laju Kendaraan Proyek 10km/j" },
+                desc: { ms: "Semua lori tanah dan kenderaan berat tidak boleh memandu melebihi 10km/j dalam perimeter pembinaan.", en: "Site dumper trucks and backhoes must enforce a 10km/h speed limit to protect ground workers.", zh: "大型运土渣土卡车在基坑通道和道路拐角区域，最高速度严格限定在10公里/小时之内。", hi: "गड्ढों और संकरे रास्तों के आसपास भारी डंपर वाहनों की गति १० किमी/घंटा से अधिक नहीं होनी चाहिए।", id: "Kendaraan berat dan truk pembuang tanah wajib menaati batas kecepatan maksimum 10km/j di jalan proyek." }
+            },
+            {
+                title: { ms: "Sorotan Lampu Limpah Terowongan Shaft", en: "Waterproof LED Strips in Dark Pit Shafts", zh: "深基坑地下管道及无采光天井敷设防潮LED灯带", hi: "अंधेरे गड्ढों और सुरंगों में रोशनी", id: "Lampu Penerangan Sorot Terowongan Gelap" },
+                desc: { ms: "Kawasan galian lubang lif atau laluan bawah tanah wajib dipasang dengan kabel lampu limpah kalis air bagi mengelakkan gelincir.", en: "Install high-lumens waterproof flexible LED strips in dark elevator cores and subterranean pits.", zh: "电梯井道内部、地下管道等全暗施工场所，必须由低电压供电满铺高亮、防潮LED临时照明排灯。", hi: "अंधेरी सुरंगों और गड्ढों के अंदर पानी प्रतिरोधी चमकीली एलईडी लाइटें लगाना आवश्यक है।", id: "Instalasi jalur lampu LED antiair harus dipasang merata di terowongan bawah tanah atau poros lift yang gelap." }
+            },
+            {
+                title: { ms: "Pagar Penghadang Tepi Terbuka Lubang Lif", en: "Robust Barrier Rails on Elevator Openings", zh: "电梯井道楼层井口安装钢管红黄安全护栏", hi: "खुले किनारों और लिफ्ट शाफ्ट पर रेलिंग", id: "Pagar Pengaman Kokoh Tepian Lubang Lift" },
+                desc: { ms: "Semua lubang galian terbuka dan sempadan tingkat kosong tanpa dinding mesti disekat oleh pagar pelindung setinggi 1.1 meter.", en: "Erect certified dual-tier metal handrails around unfinished lifwell shaft openings on all active levels.", zh: "各楼层电梯井道开口处，必须加装高度不低于1.1米且锁闭牢固的反光红黄油漆钢制安全门栏。", hi: "हादसे से बचने के लिए बिना दीवारों वाले खुले किनारों पर कम से कम १.१ मीटर ऊंची लोहे की रेलिंग लगाएं।", id: "Setiap bukaan beton lantai atau lubang lift harus dipasangi pagar barikade baja setinggi minimal 1.1 meter." }
+            },
+            {
+                title: { ms: "Kotak Pengagih Elektrik Kalis Air ELCB", en: "Waterproof Distribution DB Boxes with ELCB", zh: "室外防雨配电箱强制配置漏电保护器(ELCB)", hi: "ईएलसीबी युक्त वाटरप्रूफ पावर बॉक्स", id: "Panel Distribusi Listrik Antiair ELCB" },
+                desc: { ms: "Gunakan kotak elektrik jenis IP56 yang mengandungi alat pemutus arus bocor ELCB yang sensitif terhadap air hujan terdedah.", en: "All outdoor power distribution boards must feature IP56 weatherproof ratings and high-speed Earth Leakage Breakers.", zh: "工地露天使用的配电二级箱，必须采用防水雨罩外壳，内部加装遇水触电即跳闸的灵敏漏电断路器。", hi: "शॉर्ट-सर्किट से बचने के लिए बारिश में उपयोग होने वाले पावर बोर्ड का वाटरप्रूफ और ईएलसीबी युक्त होना जरूरी है।", id: "Gunakan kotak listrik IP56 luar ruangan yang dilengkapi sekring sensitif kebocoran arus ke tanah (ELCB)." }
+            },
+            {
+                title: { ms: "Hentikan Operasi Kren Semasa Ribut Petir", en: "Crane Stand-down during Thunderstorms", zh: "雷暴强降雨天气停止一切高空塔吊吊装", hi: "तूफान के दौरान क्रेन का काम रोकना", id: "Pemberhentian Operasi Kren Cuaca Buruk" },
+                desc: { ms: "Apabila awan tebal membawa petir atau tiupan angin melampaui 20 knots, hentikan serta-merta operasi kren mengangkat barangan.", en: "Immediately park tower cranes and suspend lifting tasks when storm indicators show winds exceeding 20 knots.", zh: "风速超过10米/秒或天空中出现雷电征兆时，必须立刻锁定回转机构，停止一切吊装任务。", hi: "तेज आंधी-तूफान या भारी बारिश के समय बिजली गिरने से बचने के लिए क्रेन का काम तुरंत रोक दें।", id: "Apabila embusan angin kencang melebihi 20 knot atau terdengar kilat petir, operasional kren wajib dihentikan." }
+            },
+            {
+                title: { ms: "Penyangga Cerucuk Keluli Tebing Galian", en: "Trench Shoring Retaining Steel Sheets", zh: "基坑深挖段边缘必须安装钢板桩支护挡土", hi: "मिट्टी धंसने से बचाव के लिए सपोर्ट बीम", id: "Penyangga Baja Dinding Tanah Galian Dalam" },
+                desc: { ms: "Pasang cerucuk penahan keluli sebelum pekerja ditugaskan turun ke lubang galian dalam untuk mengelakkan insiden tanah runtuh.", en: "Enforce metallic shoring systems inside any trench deeper than 1.5 meters to avert disastrous cave-ins.", zh: "深度超过1.5米的沟槽基坑开挖，必须打入钢扣板桩或铺设固壁防塌支撑，防止土方坍塌活埋工人。", hi: "१.५ मीटर से गहरे गड्ढों में मिट्टी धंसने की बड़ी दुर्घटनाओं को रोकने के लिए स्टील शीट सपोर्ट लगाएं।", id: "Pasang pelat baja penahan dinding galian jika kedalaman galian tanah melebihi 1.5 meter guna mencegah longsor." }
+            },
+            {
+                title: { ms: "Siren Amaran Khas Lori Mengundur Tapak", en: "Audible Reverse Alarms on Site Dumpers", zh: "各种场内挖掘机土方卡车安装高分贝倒车蜂鸣器", hi: "गाड़ी पीछे होने पर रिवर्स अलार्म", id: "Alarm Bunyi Dan Lampu Mundur Alat Berat" },
+                desc: { ms: "Lori dumper, backhoe, dan pembancuh simen wajib mengekalkan siren amaran yang berbunyi tajam semasa bergerak undur.", en: "Site trucks must operate automated high-frequency alarms that sound clearly when reverse gears are engaged.", zh: "工地内渣土大卡车、铲车必须在尾部加装与倒挡联动的声光蜂鸣器，警示后方路人及时避让。", hi: "सभी डंपर ट्रकों और रोलर्स में पीछे जाते समय तेज आवाज करने वाला रिवर्स अलार्म बजना अनिवार्य है।", id: "Setiap alat berat konstruksi wajib dipasangi klakson bising otomatis yang berbunyi kencang saat bergerak mundur." }
+            },
+            {
+                title: { ms: "Tanggul Penahan Rembesan Tangki Diesel", en: "Secondary Spill Bunding for On-site Diesel", zh: "工地临时油料柴油罐加设双层防漫溢水泥托盘", hi: "डीजल रिसाव नियंत्रण प्रणाली", id: "Tanggul Sekunder Tangki Bahan Bakar Proyek" },
+                desc: { ms: "Letakkan tangki penyimpanan bahan api dalam palet dulang sekunder tebal bagi memerangkap sebarang sisa rembesan cecair.", en: "Store mobile diesel reservoirs inside containment bund trays with 110% storage safety capture margins.", zh: "临时柴油发电机的柴油油桶下方，必须砌筑防水不渗漏的水泥集油坑围堰，收集跑漏柴油。", hi: "डीजल टैंक के रिसाव से मिट्टी को प्रदूषित होने और आग के खतरे से बचाने के लिए दोहरी दीवार वाला घेरा बनाएं।", id: "Tangki solar penyuplai genset wajib diletakkan di dalam tanggul penampung beton sekunder guna meredam kebocoran." }
+            },
+            {
+                title: { ms: "Penghalang Sumbing Roda Canai Grinder", en: "Grinding Discs Debris Splatter Guards", zh: "角磨机砂轮切片加装防爆裂钢板保护罩", hi: "ग्राइंडिंग कटर के ऊपर सुरक्षा कवच", id: "Pelindung Roda Gerinda Potong Genggam" },
+                desc: { ms: "Roda mesin canai pemotong mestilah dipasang penutup besi bagi memesongkan sisa sumbing roda canai pecah.", en: "Ensure original equipment metal shatter guard plates remain locked on hand-held cutting tools.", zh: "现场工人使用角磨机、无齿锯割断钢筋时，切片外侧半圆形高硬度钢制防护网绝对不能拆除。", hi: "हाथ से काम करने वाले ग्राइंडर कटर के चारों ओर धातु का सुरक्षात्मक आवरण लगाना सुनिश्चित करें।", id: "Alat pemotong besi gerinda genggam wajib memiliki pelindung baja setengah lingkaran guna meredam patahan roda gerinda." }
+            },
+            {
+                title: { ms: "Pengesahan Kelayakan CIDB Kad Hijau", en: "Mandatory CIDB Green Card Verifications", zh: "入场工人必须具备CIDB安全绿卡资质并在效期内", hi: "सीआईडीबी सुरक्षा प्रशिक्षण कार्ड", id: "Pemeriksaan Keaktifan Kartu Hijau CIDB" },
+                desc: { ms: "Sahkan kelayakan kad CIDB kru luar sebelum membenarkan mereka menjalankan tugas-tugas teknikal binaan di tapak.", en: "Run digital inspections to certify that all subcontractor workers maintain valid active safety training cards.", zh: "所有施工工人进入现场作业区前，必须经劳务处刷卡核验并在效期内的CIDB绿色安全卡。", hi: "किसी भी नए कर्मचारी को काम पर रखने से पहले उसका वैध व्यावसायिक सुरक्षा प्रशिक्षण कार्ड अवश्य जांचें।", id: "Saring identitas pekerja luar sebelum memberi izin bekerja, pastikan mereka mengantongi kartu K3 CIDB aktif." }
+            },
+            {
+                title: { ms: "Had Ketinggian Longgok Besi Tetulang", en: "Safe Stacking Height Limits for Rebars", zh: "现场钢筋骨架及脚手钢管料架堆放高度禁过1.5米", hi: "लोहे के सरियों की ऊंचाई की सीमा", id: "Batas Tinggi Tumpukan Batang Besi Beton" },
+                desc: { ms: "Longgokan besi tetulang bulat mestilah disusun rata atas tanah rata dan dihadkan ketinggian di bawah 1.5 meter.", en: "Steel concrete reinforcement bars must be safely layered and blocked on stable surfaces, limited below 1.5m.", zh: "待使用的螺纹钢筋束、钢骨架堆场，必须设立固定挡桩，码放限制在1.5米以下，防滚滑散落。", hi: "लोहे के भारी सरियों और पाइपों के मलबे को हमेशा ठोस जमीन पर रखें और ऊंचाई १.५ मीटर से कम रखें।", id: "Batang besi beton tebal harus ditumpuk mendatar dengan ganjal kayu samping, dibatasi maksimal tinggi 1.5 meter." }
+            },
+            {
+                title: { ms: "Papan Tanda Sempadan Tebing Terbuka", en: "High Visibility Caution Boards on Excavation Cliffs", zh: "深挖陡坡及临空崖面边缘悬挂巨幅红底白字警戒牌", hi: "ऊंचे गड्ढों पर सुरक्षा बोर्ड", id: "Papan Peringatan Reflektif Jurang Galian" },
+                desc: { ms: "Gantungkan papan tanda amaran kuning bersinar berhampiran zon galian cerun curam bagi mengekang kemalangan terjatuh.", en: "Erect illuminated reflective warning signboards near high-risk steep cliffs and hollow shafts.", zh: "在挖方陡坡、无遮拦悬崖边缘，必须架起红黄色特大号的反光警示牌，提醒夜晚车辆和人员。", hi: "गहरे और ढलान वाले गड्ढों के पास 'सावधान, आगे खतरा है' का चमकीला पीला सुरक्षा बोर्ड लगाएं।", id: "Pasang papan tanda K3 berwarna kuning mencolok dekat tepian galian tanah curam guna menghindari orang terperosok." }
+            },
+            {
+                title: { ms: "Petugas Bersertifikat Trauma Pertolongan Cemas", en: "Certified Trauma First-Aiders on Duty", zh: "工地配置持国家创伤急救证书的兼职医务员", hi: "प्रमाणित प्राथमिक चिकित्सा दल", id: "Petugas Bersertifikat K3 & Trauma Darurat" } ,
+                desc: { ms: "Sekurang-kurangnya seorang penyelia keselamatan mesti mempunyai sijil CPR dan trauma kecemasan di tapak pembinaan.", en: "Maintain qualified trauma response professionals equipped with stretchers and neck braces on-site.", zh: "每个施工标段内，必须配有一名受过急救中心培训并持证的专业外伤包扎与心肺复苏急救员。", hi: "साइट पर कम से कम एक सीपीआर और प्राथमिक उपचार का उचित ज्ञान रखने वाला कर्मचारी होना आवश्यक है।", id: "Setiap wilayah kerja wajib menugaskan pengawas berlisensi pertolongan pertama patah tulang dan penanganan trauma." }
+            }
+        ],
+        bengkel: [
+            {
+                title: { ms: "Kunci Pin Keselamatan Bicu Lif Kereta", en: "Safety Locking Pins on Hydraulic Vehicle Lifts", zh: "双柱汽车举升机上升到位后必须塞入金属锁止销", hi: "हाइड्रोलिक लिफ्ट में लॉक पिन का उपयोग", id: "Penguncian Pin Pengaman Dongkrak Hidrolik" },
+                desc: { ms: "Selepas menaikkan kenderaan menggunakan lif hidraulik, masukkan pin keluli mekanikal padat sebelum melakukan kerja mekanik.", en: "Always slide physical steel lock plates into position once hoists have lifted cars up for chassis work.", zh: "将轿车通过电动举升机托举到高空后，机械工钻入底盘前必须手动插入钢制重型二次锁止销。", hi: "गाड़ी को हाइड्रोलिक लिफ्ट की मदद से उठाने के बाद दुर्घटना से बचने के लिए सुरक्षात्मक लोहे का पिन जरूर लगाएं।", id: "Sesaat setelah mobil terangkat tinggi oleh hoist hidrolik, segera pasang pin besi penyangga guna mengunci lengan hoist." }
+            },
+            {
+                title: { ms: "Penyediaan Alat Pemadam Buih Kelas B", en: "Class B Foam Fire Extinguishers Mandatory", zh: "废旧燃油机油池周边强制配置泡沫灭火器", hi: "फोम प्रकार के अग्निशामक", id: "Penyediaan APAR Buih Jenis Kelas B" },
+                desc: { ms: "Pastikan sekurang-kurangnya sebuah tong pemadam api jenis buih (foam) kelas B berada di sebelah zon pengurasan tangki minyak.", en: "Position Class B foam units within 5 meters of oil changes to extinguish gasoline vapors.", zh: "在抽排汽油、废柴油以及清洗油箱工位，必须在五步距离内架设专扑油火的化学泡沫灭火器。", hi: "पेट्रोल या ईंधन वाले क्षेत्रों के पास तेल से लगने वाली आग को बुझाने वाले फोम क्लास-बी अग्निशामक रखें।", id: "Siapkan tabung pemadam api (APAR) busa khusus kelas B di dekat area pembongkaran filter atau kuras tangki bahan bakar." }
+            },
+            {
+                title: { ms: "Gogal Perlindungan Topeng Kimpalan Arka", en: "Auto-Darkening Helmets for Metal Arc Welding", zh: "二氧化碳气体保护焊操作强制佩戴变光防护面罩", hi: "वेल्डिंग नेत्र सुरक्षा हेलमेट", id: "Topeng Las Sensor Gelap Otomatis" },
+                desc: { ms: "Mekanik yang melakukan kerja penyambungan ekzos mesti memakai gogal argon atau topeng kimpalan arka gelap bagi melindungi retina.", en: "Welding technicians must wear automated dark-tint filters (Shade 11+) to prevent photokeratitis burns.", zh: "排气管气割焊、车身钣金点焊操作工，必须配戴带变光电路的防护面壳，防止强弧光灼瞎眼睛。", hi: "गाड़ी के साइलेंसर की वेल्डिंग के समय निकलने वाली खतरनाक किरणों से बचने के लिए वेल्डिंग मास्क पहनें।", id: "Gunakan kacamata las berlensa gelap otomatis saat mengelas sambungan knalpot guna menangkal radiasi ultraviolet tajam." }
+            },
+            {
+                title: { ms: "Kasut Kulit Kalis Tumpahan Cecair Minyak", en: "Nitrile Oil-Resistant Soles Safety Boots", zh: "修车工强制配备抗油污侵蚀、防砸皮鞋", hi: "तेल प्रतिरोधी चमड़े के जूते", id: "Sepatu Kerja Sol Karet Kalis Cairan Minyak" },
+                desc: { ms: "Gunakan kasut kulit bertutup penuh dengan tapak getah jenis nitril tahan tindak balas tumpahan minyak enjin.", en: "Wear safety boots with nitrile slip-resistant outsoles to prevent degradation by engine grease.", zh: "机修工鞋底整日接触有机化学油品，必须配备具有防腐蚀、防腐、且鞋面带防砸铁头的厚皮鞋。", hi: "फर्श पर गिरे ऑइलों में फिसलने से बचने के लिए केवल तेल प्रतिरोधी रबर सॉल वाले जूते ही पहनें।", id: "Kenakan sepatu boot kulit berujung baja dengan sol karet tahan minyak agar tidak mudah licin di lantai bengkel." }
+            },
+            {
+                title: { ms: "Asingkan Wayar Negatif Terminal Bateri", en: "Negative Battery Terminal Disconnections First", zh: "在进行底盘线路维护前，先摘除蓄电池负极引线", hi: "कार बैटरी केबल सुरक्षा नियम", id: "Pelepasan Kabel Negatif Terminal Aki" },
+                desc: { ms: "Cabut palam kabel hitam terminal negatif bateri terlebih dahulu sebelum anda mula menggantikan dinamo pencas.", en: "Always sever the negative connection first before servicing vehicular wiring to prevent high-amp short-circuits.", zh: "拆装汽车起动机、发电机或中控电器前，第一步必须先拆掉并绝缘蓄电池的负极桩头引线。", hi: "गाड़ी के बिजली वाले हिस्सों में काम शुरू करने से पहले बैटरी के काले (नेगेटिव) तार को निकाल देना चाहिए।", id: "Selalu cabut klem kabel terminal negatif aki terlebih dahulu saat menyervis dinamo starter agar tidak timbul korsleting." }
+            },
+            {
+                title: { ms: "Selang Isap Penyedut Knalpot Kereta", en: "Automated Exhaust Extraction Hose Systems", zh: "室内试车调试必须拖挂耐温尾气排烟软管", hi: "टेलपाइप निकास सक्शन पाइप", id: "Selang Isap Pembuangan Gas Knalpot" },
+                desc: { ms: "Sambungkan hos fleksibel tahan panas pada lubang ekzos kereta semasa menghidupkan enjin enjin di dalam ruang tertutup.", en: "Connect flexible heat-proof ducting to running vehicle tailpipes to route carbon monoxide outdoors.", zh: "在卷帘门闭合的冬季车间内启动发动机调试时，必须将钢制耐高温伸缩吸烟软管套在排气管尾口引出室外。", hi: "बंद वर्कशॉप के अंदर गाड़ी का इंजन चालू करने से पहले निकास पाइप पर लचीला धुआं निकालने वाला पाइप लगाएं।", id: "Hubungkan selang fleksibel penyalur gas buang knalpot keluar gedung sebelum menguji putaran mesin di ruang tertutup." }
+            },
+            {
+                title: { ms: "Kawasan Larangan Merokok Dekat Minyak", en: "No Smoking policies inside Chemical Storages", zh: "危化品溶剂存放仓库五米内严禁明火和吸烟", hi: "ईंधन भंडारण के पास धूम्रपान पर प्रतिबंध", id: "Larangan Merokok Area Penyimpanan Bahan Kimia" },
+                desc: { ms: "Jangan sekali-kali menyalakan api atau merokok dalam radius 5 meter dari tangki pembersih petrol atau pelarut cat.", en: "Enforce zero-spark rules near chemical wash tanks, degreasers, or fuel siphoning carts.", zh: "在化油器清洗剂罐、香蕉水稀释剂等易燃气雾堆放区域，拉设高反光警戒黄线，严禁吸烟明火。", hi: "पेट्रोलियम और थिनर रसायनों के पास आग के भयानक खतरे से बचने के लिए बीड़ी-सिगरेट जलाने पर प्रतिबंध लगाएं।", id: "SOP larangan membawa korek api dan merokok dalam jarak 5 meter dari area penyimpanan tiner atau cairan pembersih." }
+            },
+            {
+                title: { ms: "Wastafel Khas Sabun Pembersih Pelumas", en: "Heavy Grit Chemical Hand Wash Stations", zh: "机修工区配置带颗粒的重度油污去石粉洗手盆", hi: "रसायनिक हैंडवाश का उपयोग", id: "Wastafel Khusus Sabun Pasir Pelarut Oli" },
+                desc: { ms: "Sediakan wastafel basuh tangan khas dengan sabun berpasir industri untuk mencuci gris minyak hitam berminyak.", en: "Install deep sinks with industrial pumice-grit hand cleaners to dissolve mutagenic black engine tar.", zh: "钣金烤漆及机修车间配置专业除机油工业洗手粉台面，防止机械废机油附着皮肤诱发皮肤癌。", hi: "पुराने इंजन ऑयल और ग्रीस से हाथों को बचाने के लिए वर्कशॉप में भारी ग्रीस निकालने वाला हैंडवाश साबुन रखें।", id: "Sediakan sabun bubuk pasir khusus di wastafel mekanik untuk melarutkan sisa noda oli hitam berkarat." }
+            },
+            {
+                title: { ms: "Penentukuran Alat Pengunci Kunci Torsi", en: "Verified Calibrated Torque Wrenches for Wheels", zh: "轮毂轮胎安装，最后螺母紧固必须使用扭矩扳手", hi: "टॉर्क रिंच का उपयोग", id: "Kalibrasi Presisi Kunci Torsi Mur Roda" },
+                desc: { ms: "Mekanik wajib mengetatkan skru roda tayar menggunakan kunci tork mengikut standard kilang pengeluar bagi mengelak roda longgar.", en: "Wheel lug nuts must undergo final tightening using calibrated click-type torque wrenches to prevent highway separation.", zh: "卡扣汽车钢圈螺栓螺母时，最后用力的一步必须抛弃气动冲击扳手，强制换成机械扭矩扳手拧紧至指定公斤。", hi: "गाड़ी के पहियों के नटों को सुरक्षित रूप से टाइट करने के लिए निर्धारित टॉर्क रिंच स्केल का उपयोग करें।", id: "Gunakan kunci torsi terkalibrasi saat mengencangkan baut roda mobil guna menghindari keretakan baut akibat beban berlebih." }
+            },
+            {
+                title: { ms: "Had Limit Bumbung Atas Lif Kereta", en: "Overhead Infrared Limit Switches on Post Lifts", zh: "举升机顶部必须架设防撞断天花板红外限位器", hi: "ओवरहेड कार लिफ्ट सीमा", id: "Sakelar Pembatas Ketinggian Lift Mobil" },
+                desc: { ms: "Semua lif pos mekanik mesti disepadukan dengan suis had bumbung untuk menghalang kenderaan terlanggar siling.", en: "Check that optical or cable limits shut off lift motors if tall vans contact the high-level overhead bar.", zh: "汽车大剪或四柱举升机的顶部，必须加装行程开关，一旦车顶碰到限位挡杆，举升电机立刻自动停机。", hi: "कार को लिफ्ट से ऊपर उठाते समय छत से टकराने से बचाने के लिए ऊंचाई सीमा सेंसर की जांच करें।", id: "Sistem lift tiang hidrolik wajib memiliki sakelar pembatas elektrik otomatis di bagian atas untuk mendeteksi atap mobil." }
+            },
+            {
+                title: { ms: "Ujian Kebocoran Katup Hos Gas Kimpalan", en: "Soap-Bubble Gas Leak Testing Schedule", zh: "每周一使用肥皂泡水给焊机气带减压阀刷涂检漏", hi: "गैस वाल्व लीक टेस्ट", id: "Uji Kebocoran Katup Gas Las Buih Sabun" },
+                desc: { ms: "Sapu air buih sabun pada setiap hos sambungan asetilena bagi mengesan sebarang rekahan sebelum menyalakan api kimpalan.", en: "Brush soap-and-water solution weekly on oxygen-acetylene regulator fittings to identify micro leaks.", zh: "每周一上班前，焊工必须开阀利用洗洁精肥皂水给减压表接口、气球管软连接处刷抹查气密性。", hi: "वेल्डिंग का काम शुरू करने से पहले गैस के जोड़ों पर साबुन का पानी लगाकर रिसाव की जांच अवश्य करें।", id: "Sikat sambungan pipa aseton dan katup tabung las dengan air busa seminggu sekali untuk memeriksa retakan mikro." }
+            },
+            {
+                title: { ms: "Penyaring Karbon Aktif Ruang Oven Cat", en: "Activated Carbon Filtration in Spray Booths", zh: "喷漆房大功率抽风系统必须具备活性炭过滤器芯", hi: "पेंट धुआं निकास प्रणाली", id: "Penyaring Udara Karbon Aktif Oven Cat" },
+                desc: { ms: "Udara dari ruang penyemburan cat mestilah disalurkan menerusi penapis karbon aktif sebelum dibebaskan ke luar.", en: "Spray booths must utilize certified glass-fiber dry filters and charcoal absorbers to scrub VOC vapors.", zh: "钣金烤漆房的后端排气塔内，必须加设双层吸油过滤棉及椰壳活性炭过滤箱，拦截有毒苯类气体排放。", hi: "पेंटिंग बूथ के अंदर सांस की गंभीर बीमारियों से बचने के लिए हमेशा कार्बन युक्त वेंटिलेशन प्रणाली चालू रखें।", id: "Gunakan filter karbon aktif pada blower penyedut sisa uap cat spray booth guna memurnikan polutan benzena." }
+            },
+            {
+                title: { ms: "Sarung Pelindung Kemudi & Kursi Kereta", en: "Anti-slip Seat & Steering Covers during Work", zh: "车辆接单维修，必须在座椅方向盘套上阻燃防护膜", hi: "सुरक्षात्मक कार सीट कवर", id: "Sarung Pelindung Kemudi & Kursi Kerja Mobil" },
+                desc: { ms: "Pasang sarung plastik atau kanvas pelindung kalis api pada stereng dan tempat duduk kereta bagi mengelak kerosakan.", en: "Place protective disposable heavy sheets on car interior touchpoints to prevent mechanic chemical transfers.", zh: "接车施工前，接待工必须给方向盘、挡把及主驾驶真皮坐椅包好一次性防燃油防指印的保洁防脏纸贴膜。", hi: "गाड़ी के इंटीरियर को गंदे ग्रीस और रसायनों से बचाने के लिए स्टीयरिंग और सीटों पर सुरक्षा आवरण लगाएं。", id: "Tutup jok kemudi dan setir mobil pelanggan dengan sarung disposable guna mencegah berpindahnya bercak oli mesin." }
+            },
+            {
+                title: { ms: "Tong Tertutup Cairan Kimia Rem Toksik", en: "Steel Waste Fluid Drums for Spent Liquids", zh: "制动液及防冻液更换出液必须密封在废液钢桶中", hi: "विषाक्त ब्रेक द्रव भंडारण", id: "Wadah Tertutup Cairan Kimia Bekas Toksik" },
+                desc: { ms: "Cairah kimia hidraulik brek yang disalir keluar hendaklah dikumpulkan ke dalam tong keluli berlabel khas.", en: "Drain vehicular brake liquids and anti-freeze directly into sealed, clearly identified hazard recovery drums.", zh: "排出废旧的合成制动液、防冻液、重污染机油，严禁倾倒下水道，必须集中收存在带密封橡胶垫圈钢桶中。", hi: "गाड़ी से निकाले गए खराब ब्रेक ऑयल और कूलेंट को खुले में फेंकने के बजाय बंद लोहे के ड्रमों में रखें।", id: "Tampung kurasan minyak rem dan radiator coolant ke dalam wadah baja bertutup rapat agar tidak mencemari selokan." }
+            },
+            {
+                title: { ms: "Regulator Had Tekanan Udara Kompresor", en: "8-Bar Air Lines Regulator Control Caps", zh: "车间气管接头气压稳压阀，限制最大输出不超过8巴", hi: "वायवीय दबाव नियामक नियम", id: "Batas Regulator Tekanan Udara Kompresor" },
+                desc: { ms: "Pasang injap pengawal tekanan udara di hos penyembur angin dan hadkan kepada maksimum 8 Bar demi keselamatan.", en: "Ensure pressure reduction valves limit pneumatic air tool pressures strictly below 8 Bar levels.", zh: "车间铺设的气动扳手、吹风枪的高压气路，末端调压阀最大安全气压数值严格限在8Bar以内。", hi: "हवा की पाइपों में अत्यधिक दबाव से फटने के खतरों से बचने के लिए दबाव नियामक ८-बार से कम रखें।", id: "Setel sekring katup penurun tekanan udara kompresor maksimal di 8 Bar guna menjaga kekuatan selang angin pneumatik." }
+            },
+            {
+                title: { ms: "Tali Sling Pengangkat Blok Mesin Mobil", en: "Engine Lifter Chain Sling Safety Lock Hooks", zh: "吊装发动机的钢丝绳及链条，卡口加装防脱安全弹簧", hi: "इंजन उठाने की मजबूत स्लिंग चेन", id: "Kabel Sling Baja Pengangkat Mesin Mobil" },
+                desc: { ms: "Semasa mengeluarkan enjin dari kereta, gunakan rantai sling keluli gred tinggi dengan pin spring keselamatan.", en: "Attach certified alloy-steel chain slings with spring-loaded keeper clips when crane hoisting engines.", zh: "利用移动小吊吊运发动机变速箱总成时，两端重型吊环挂钩必设防止脱出、反弹的弹簧压舌卡板。", hi: "इंजन को बाहर निकालने के लिए केवल सुरक्षा लॉक हुक वाले मजबूत स्टील के जंजीर स्लिंग का उपयोग करें।", id: "Saat mengangkat transmisi atau mesin, gunakan sling baja berpelat pegas penahan agar pengait tidak meleset." }
+            },
+            {
+                title: { ms: "Pembuangan Air Tangki Kompresor Harian", en: "Daily Condensation Drain Valves Releases", zh: "空气压缩机气罐底部放水泄水阀每天下班排放", hi: "एयर कंप्रेसर टैंक का वाल्व परीक्षण", id: "Kuras Air Kondensasi Tangki Kompresor Harian" },
+                desc: { ms: "Mekanik mesti membuang air kondensasi yang terkumpul di dasar tangki kompresor setiap petang bagi mengelakkan tangki berkarat.", en: "Unscrew the lower moisture drainage valves of central storage air vessels each evening to prevent rust tanks.", zh: "空压机气罐每日吸收环境湿气，机械工下班前必须旋开底座排污阀，放空凝结水，严防锈穿气爆。", hi: "दबाव से टैंक फटने के बड़े खतरों से बचने के लिए एयर कंप्रेसर के नीचे लगे पानी निकालने वाले वाल्व को रोज खोलें।", id: "Putar katup pembuangan air di dasar tangki kompresor angin setiap sore agar dinding tangki tidak rapuh akibat korosi." }
+            },
+            {
+                title: { ms: "Pelindung Percikan Gerinda Potong Plat", en: "Adjustable Splatter Shields on Bench Grinders", zh: "台式砂轮磨削机前侧加装可调节亚克力防护视镜", hi: "ग्राइंडिंग मशीन से निकलने वाले स्प्लिंटर गार्ड", id: "Tutup Akrilik Pelindung Percikan Api Gerinda" },
+                desc: { ms: "Gunakan pelindung mata akrilik boleh laras pada mesin canai meja bagi menahan sumbing besi melayang.", en: "Bench grinding stations require adjustable transparent poly shields to intercept flying steel shards.", zh: "台式双头砂轮机底座和磨削区域前侧，必须用螺丝固定透光率高、防崩爆的厚重聚碳酸酯挡板。", hi: "बारीक लोहे के टुकड़ों को आंखों में जाने से रोकने के लिए ग्राइंडिंग व्हील के पास समायोज्य सुरक्षा कांच लगाएं।", id: "Pasang penutup transparan akrilik tebal di depan roda gerinda meja untuk menahan semburan abu besi membara." }
+            },
+            {
+                title: { ms: "Batas Laju Masuk Bengkel 5km/j Maksimum", en: "Shop Floor In-shop Speed Limits 5km/h", zh: "引导维修车辆进入维修车位，车速控制在5公里内", hi: "कार्यशाला में धीमी गति सीमा", id: "Batas Kecepatan Kendaraan Masuk Bengkel 5km/j" },
+                desc: { ms: "Kenderaan yang dipandu masuk ke zon lif pembaikan kereta tidak boleh melebihi had laju berjalan kaki 5km/j.", en: "Enforce a strict pedestrian pace speed limit when guiding consumer cars inside repair bays.", zh: "路试结束、驾车入库或移动车辆到洗车房，车间内时速必须严格限制在5公里步行速度以下。", hi: "वर्कशॉप के अंदर गाड़ियों को केवल पैदल चलने की गति (५ किमी/घंटा से कम) पर ही चलाएं।", id: "Mobil pelanggan yang diarahkan masuk ke area servis wajib dijalankan di bawah kecepatan 5km/j." }
+            },
+            {
+                title: { ms: "Ember Ember Pasir Serap Tumpahan Oli", en: "Dry Sand Bucket Stations for Lubricants", zh: "机修工位边缘挂设油污吸附专用干沙箱及防漏砂", hi: "तेल सोखने वाली रेत की बाल्टी रखना", id: "Penyediaan Ember Pasir Penyerap Tumpahan Oli" },
+                desc: { ms: "Sediakan sekurang-kurangnya dua ember berisi pasir kering di bengkel bagi menyerap tumpahan minyak enjin di lantai dengan cepat.", en: "Keep highly visible dry sand canisters on structural columns to soak up slippery gear oils fast.", zh: "机修操作间墙柱根部，必须挂设涂刷黄色字样的红漆消防防漏油沙桶，供瞬间抛洒吸附地表机油。", hi: "फर्श पर गिरे फिसलन भरे तेल को सोखने के लिए जगह-जगह सूखी रेत से भरी बाल्टियाँ लटका कर रखें।", id: "Siapkan beberapa ember berlabel pasir kering halus di sudut tiang untuk menetralisir tetesan minyak pelumas lantai." }
+            }
+        ],
+        perladangan: [
+            {
+                title: { ms: "SOP Sembur Racun Kimia Searah Angin", en: "Always Spray Chemicals Downwind Only", zh: "打农药杀虫剂时，人员必须站在风向上风头", hi: "हमेशा हवा की दिशा में ही कीटनाशक का छिड़काव करें", id: "SOP Sembur Pestisida Searah Tiupan Angin" },
+                desc: { ms: "Jangan sekali-kali menyembur racun herbisida menentang arah tiupan angin untuk menggelakkan racun terkena pada muka.", en: "Never aim spray wands against natural wind currents to avoid toxic mist drifting back onto your face.", zh: "在庄稼林区用农药雾化枪喷药时，必须背风朝向下风口喷洒，决不可逆风操作致粉尘入眼。", hi: "कीटनाशक स्प्रे करते समय हवा के विपरीत दिशा में खड़े न हों, ताकि उड़ने वाली दवा चेहरे पर न लग सके।", id: "Dilarang menyemprotkan zat herbisida berlawanan dengan arah angin agar kabut kimia tidak terhirup kembali." }
+            },
+            {
+                title: { ms: "Respirator Kimia Karbon Sembur Racun", en: "Full-Face Activated Carbon Pesticide Mask", zh: "药剂调配和喷施岗位，强制穿戴活性炭防毒口罩", hi: "केमिकल स्प्रे के लिए उपयुक्त मास्क का उपयोग करें", id: "Masker Respirator Filter Gas Kimia Pestisida" },
+                desc: { ms: "Pekerja pembuat bancuhan racun perosak wajib memakai topeng respirator berpasangan filter karbon aktif.", en: "Pesticide mixing crews must wear protective chemical gas masks containing organic vapor cartridges.", zh: "在调药室配制草甘膦、高毒杀虫剂等溶液时，必须穿着防护橡胶服和专业活性炭防毒面具。", hi: "कीटनाशकों को घोलते और छिड़कते समय जहरीली गैसों से फेफड़ों की सुरक्षा के लिए रबर गैस मास्क पहनें।", id: "Pekerja penyemprot herbisida wajib memakai respirator penuh dengan filter karbon guna menyaring partikel racun." }
+            },
+            {
+                title: { ms: "Kunci Pin Palang Penggantung Traktor", en: "Double Safety Hitch Pins on Tractor Plows", zh: "拖拉机拖挂重型开荒耙耕犁具，销轴必须套回形卡销", hi: "ट्रैक्टर के औजारों को पिन से सुरक्षित रखें", id: "Pengunci Pin Ganda Rangka Gandingan Traktor" },
+                desc: { ms: "Masukkan pin keluli sekunder berkunci jenis R pada palang sambungan sebelum memandu traktor di jalan raya.", en: "Lock tractor implement hitch pins using a secondary R-clip to prevent high-speed trailer detachments.", zh: "大马力拖拉机挂接旋耕机、播种铲等大农具，锁紧轴销底端必须穿入R型弹簧插销扣，防止脱开。", hi: "सड़क पर ट्रैक्टर ले जाने से पहले उसके पीछे जुड़े औजारों की पिनों पर डबल-लॉक आर-क्लिप अवश्य लगाएं।", id: "Pastikan pin pengunci utama kaitan traktor dipasangi pen R logam pelapis sekunder agar gandengan tidak lepas." }
+            },
+            {
+                title: { ms: "Traktor Tunggal Dilarang Bawa Penumpang", en: "No Passengers Allowed on Tractor Fenders", zh: "农业大中型拖拉机机轮罩及侧边踏板严禁站立随乘人员", hi: "ट्रैक्टर के साइड मडगार्ड पर यात्रियों को न बैठने दें", id: "Tunggal Traktor Dilarang Membawa Penumpang" },
+                desc: { ms: "Jangan benarkan penumpang duduk di atas penghadang tayar atau bahagian tepi traktor bagi mengelak terjatuh.", en: "Never let coworkers ride on tractor fenders, links, or implement framing due to severe fall hazards.", zh: "农田拖拉机作业过程中，轮胎挡泥板、后挂件、拉杆上严禁站立或坐人，规避颠簸跌落被碾轧。", hi: "हादसे में ट्रैक्टर टायर के नीचे दबने से बचने के लिए साइड मडगार्डों पर किसी को भी बैठने न दें।", id: "Dilarang membiarkan pekerja ikut berboncengan di atas pelindung roda traktor karena berisiko jatuh terlindas." }
+            },
+            {
+                title: { ms: "Sepatu Boot Karet Tinggi Proteksi Gigitan Ular", en: "Thick High Knee Rubber Boots against Snakes", zh: "在深草泥泞和茂密林区，工人必须穿戴防穿刺高筒雨靴", hi: "सांपों के खतरे से बचने के लिए रबर बूट पहनें", id: "Sepatu Boot Karet Lutut Pelindung Gigitan Ular" },
+                desc: { ms: "Pekerja pemotong kelapa sawit mesti menggunakan kasut getah tinggi tebal bagi menahan gigitan ular dan duri berduri.", en: "Harvesting field hands must wear high-cut rubber boots reinforced to resist puncture from thorns or snake fangs.", zh: "棕榈园区杂草丛生，收割工人必须穿着筒高至膝盖的加厚防滑橡胶套鞋，防范毒蛇撕咬与刺划。", hi: "खेतों और जंगलों में काम करते समय सांपों के काटने और नुकीले कांटों से बचने के लिए घुटने तक ऊंचे रबर बूट पहनें।", id: "Kenakan sepatu boot karet setinggi lutut yang tebal saat merambah ilalang guna menangkal patukan ular berbisa." }
+            },
+            {
+                title: { ms: "Jarak Aman Penebangan Pohon Kelapa Sawit", en: "Double Tree Height Circles for Logging Safety", zh: "机械锯树伐木作业，周围设树高两倍的安全清场红线", hi: "पेड़ काटने के दौरान २-गुनी दूरी बनाए रखें", id: "Jarak Aman Sempadan Penebangan Pohon Sawit" },
+                desc: { ms: "Semasa penebangan pokok tua, pastikan semua kru berada di luar sempadan zon bahaya bersamaan dua kali ganda tinggi pokok.", en: "Maintain an active isolation boundary equal to twice the height of the timber being felled.", zh: "在大大规模推倒或锯割枯死油棕树时，非操作人员必须退出距离该树高度两倍之外的半径安全区。", hi: "जब खेत में बड़े पेड़ काटे जा रहे हों, तो उनकी लंबाई से दोगुनी दूरी वाले सुरक्षित घेरे में खड़े रहें।", id: "Pastikan kru lapangan berada di luar batas perimeter aman yang setara dua kali tinggi pohon yang sedang ditebang." }
+            },
+            {
+                title: { ms: "Kacamata Pelindung Serpihan Buah Sawit", en: "Polycarbonate Safety Glasses during Harvesting", zh: "高位镰刀割棕榈果操作，配戴防微尘和硬刺坠落护目镜", hi: "फसलों की कटाई के समय सुरक्षा चश्मा पहनें", id: "Kacamata Pelindung Serpihan Tajam Pelepah" },
+                desc: { ms: "Pakai gogal perlindungan semasa mendongak ke atas untuk menuai bagi melindungi mata daripada serpihan pelepah sawit tajam.", en: "Wear snug-fitting impact safety goggles when looking up to harvest heavy high oil palm bunches.", zh: "高处割棕榈果、割椰子时，杂物灰尘落叶下雨极大，工人抬头必须佩戴密封防尘护目防护镜。", hi: "पेड़ों के फल तोड़ते समय ऊपर देखते वक्त आँखों में पत्तियां और धूल गिरने से बचने के लिए चश्मा पहनें।", id: "Pekerja panen kelapa sawit wajib memakai kacamata polikarbonat rapat untuk menangkal serpihan tajam kelopak." }
+            },
+            {
+                title: { ms: "Parang & Sabit Wajib Dimasukkan Sarung", en: "Leather Machete Sheaths for Carrying Knives", zh: "开荒砍刀及收割镰刀，非作业移动状态必须入护鞘", hi: "धारदार औजारों को हमेशा म्यान में बंद रखें", id: "Parang & Sabit Wajib Disimpan Dalam Sarung" },
+                desc: { ms: "Pastikan semua pisau pemotong atau parang disimpan di dalam sarung kulit atau kayu keras semasa dibawa berjalan.", en: "Ensure sharp plantation machetes and pruning knives remain sheathed when traveling between plots.", zh: "在园区转移阵地、走路乘车时，开路大弯刀、长柄割果月牙镰刀刃口必须严密包裹在硬皮革护套中。", hi: "एक जगह से दूसरी जगह जाते समय धारदार दरांती और कुल्हाड़ियों को हमेशा मोटे चमड़े के कवर में रखें।", id: "Parang pembersih rumput and sabit panen sawit wajib selalu dimasukkan ke sarung tebalnya ketika dipindahkan." }
+            },
+            {
+                title: { ms: "Uji Grounding Listrik Pompa Air Sawah", en: "Insulated Irrigation Pump Wiring Inspections", zh: "稻田移动式大功率抽水机，配电箱必须安装接地导线", hi: "सिंचाई पंप के बिजली कनेक्शन की नियमित जांच", id: "Uji Grounding Sistem Pompa Air Irigasi" },
+                desc: { ms: "Periksa wayar elektrik pam air tenggelam secara mingguan untuk menampung sebarang koyakan yang boleh membocorkan arus dalam sawah.", en: "Inspect submersible water pumps weekly for insulation tears that could energize muddy rice paddies.", zh: "在潮湿稻田水渠内的潜水泵，电源线必须定期排查，严禁接头泡水，配电端架设高标准地线。", hi: "सिंचाई पंपों और मोटर के तारों को नमी वाले स्थानों में कटने-फटने से बचाएं और अर्थिंग की जांच जरूर करें।", id: "Sistem kabel pompa submersible sawah wajib dibungkus selang tebal and diperiksa groundingnya agar air tidak tersetrum." }
+            },
+            {
+                title: { ms: "Rantai Batas Regang Tangga Pemanenan", en: "Limiter Chains on High Step Ladders", zh: "人字高位采摘水果铝合金梯，中间安装限位拉防滑铁链", hi: "सीढ़ियों पर फिसलने से रोकने वाली श्रृंखला", id: "Rantai Batas Regang Tangga Panen Lipat" },
+                desc: { ms: "Gunakan tangga aluminium jenis 'A' yang dipasangkan rantai limiter keluli di tengah bagi mengelak kaki tangga terbuka kangkang.", en: "High orchard stepladders must employ structural center chain ties to prevent leg splaying collapses.", zh: "采果、修剪高枝使用人字铝梯时，两腿中间段必须挂牢防过张的限位拉力铁链，防止腿部劈开摔人。", hi: "ऊंची 'ए-फ्रेम' सीढ़ियों का उपयोग करते समय उन्हें बीच से फिसलने से रोकने के लिए सुरक्षा जंजीर से बांधें।", id: "Gunakan tangga lipat aluminium 'A' dengan rantai pembatas tengah terpasang ketat agar penyangga tidak melebar." }
+            },
+            {
+                title: { ms: "Dilarang Merokok Dekat Tumpukan Jerami", en: "No Open Flames near Dry Straw/Hay Piles", zh: "干稻草秸秆和生物肥料库房，方圆10米严禁吸烟明火", hi: "सूखे भूसे और चारे के ढेर के पास आग न जलाएं", id: "Dilarang Merokok Dekat Tumpukan Jerami Kering" },
+                desc: { ms: "Gantung papan tanda dilarang merokok berdekatan stor simpanan jerami kering atau sekam padi bagi mengelak kebakaran.", en: "Enforce strict zero-ignition rules around highly combustible livestock feed warehouses or hay fields.", zh: "干枯秸秆饲料库、晾晒稻草仓库大门上必须挂置大型“严禁烟火”警示，防范燃起大火。", hi: "चारे और सूखे भूसे के गोदामों के आसपास चिंगारी या सिगरेट के टुकड़ों से लगने वाली आग के खतरे से बचें।", id: "Pasang papan larangan merokok berwarna merah menyala dekat gudang penyimpanan dedak atau tumpukan jerami kering." }
+            },
+            {
+                title: { ms: "Bilas Bersih Sabun Pasca Tabur Pupuk", en: "Thorough Soap Wash Post Fertilizer Spreading", zh: "人工撒施化肥及生石灰粉后，必须冷水肥皂反复揉搓洗手", hi: "उर्वरक उपयोग के बाद साबुन से हाथ धोएं", id: "Bilas Bersih Sabun Pasca Tebar Pupuk Kimia" },
+                desc: { ms: "Cuci tangan dan badan menggunakan sabun selepas menabur baja kimia nitrogen untuk mengikis keracunan nitrat.", en: "Always scrub hands using thick soap immediately after spreading nitrogen fertilizers to eliminate chemical absorption.", zh: "进行尿素、复合化学肥料手工抛撒施肥后，不可揉眼，收工必须用肥皂和流水清洗全身和双手。", hi: "रासायनिक खादों का छिड़काव करने के बाद त्वचा के इन्फेक्शन से बचने के लिए हाथों को साबुन से अच्छी तरह धोएं।", id: "Wajib bilas tangan menggunakan sabun hingga bersih setelah menyebarkan urea guna menghindari iritasi kimia kulit." }
+            },
+            {
+                title: { ms: "Wastafel Basuh Mata Dekat Gudang Kimia", en: "Emergency Eye-Wash Station Near Pesticide Sheds", zh: "药剂库房门口强制配置大流量重力自流式简易洗眼器", hi: "कीटनाशक गोदाम के पास आई-वॉश स्टेशन", id: "Botol Basuh Mata Dekat Gudang Kimia" },
+                desc: { ms: "Letakkan satu botol cuci mata dipenuhi air suling bersih di stor racun kimia bagi tindak balas pantas jika mata terpercik.", en: "Install gravity-fed chemical eyewash bottles near mixing sheds for immediate water flushing in splash emergencies.", zh: "在配药区、农资化肥库房门内，必须悬挂充足注满蒸馏水的专用应急冲洗双孔吸尘洗眼软瓶。", hi: "यदि कीटनाशक आंखों में चला जाए, तो तुरंत धोने के लिए गोदाम के पास साफ पानी वाला आई-वॉश स्टेशन रखें।", id: "Gantungkan unit botol pencuci mata steril (eyewash) di dinding gudang pencampuran pestisida untuk darurat." }
+            },
+            {
+                title: { ms: "Tutup Pelindung Putaran Poros PTO Traktor", en: "Heavy Guarding Shields on Tractor Rotating PTO Shafts", zh: "拖拉机后轴万向节(PTO)动力输出装置必须安装安全防护铁套", hi: "घूमते हुए पीटीओ शाफ्ट पर सुरक्षा कवच लगाएं", id: "Tutup Pelindung Logam Poros PTO Traktor" },
+                desc: { ms: "Pastikan aci putaran kuasa (PTO) di belakang traktor sentiasa dipasang corong pelindung plastik tebal bagi mengelak pakaian terbelit.", en: "Tractor power take-off (PTO) rotating cardan shafts must be fully enclosed within certified non-rotating shields.", zh: "拖拉机后侧带动水泵或旋耕齿转动的万向节连杆，外套钢制防护管，防衣物头发卷入致死。", hi: "ट्रैक्टर के पीछे तेजी से घूमने वाले पीटीओ शाफ्ट पर धातु का सुरक्षात्मक कवर लगाएं ताकि कपड़े न फंसें।", id: "Poros putar mekanis (PTO) di belakang mesin traktor harus ditutup pelindung kokoh guna menghindari lilitan baju." }
+            },
+            {
+                title: { ms: "Dilarang Berteduh di Bawah Pohon Saat Petir", en: "Never Seek Shelter Under Tall Trees in Lightning Storms", zh: "野外雷电交加暴雨时，严禁在大树或高孤立变压器杆下避雨", hi: "तूफान और बिजली के दौरान ऊंचे पेड़ों के नीचे शरण न लें", id: "Dilarang Berteduh Di Bawah Pohon Saat Petir" },
+                desc: { ms: "Jika berlaku ribut petir di kawasan sawah terbuka, lari ke kawasan tertutup. Jangan sekali-kali duduk di bawah pokok tinggi.", en: "Instruct field hands to avoid standing under tall solitary trees or metallic towers during summer thunderstorms.", zh: "稻田和林区作业遇雷暴雨，严禁在大树、铁丝电杆、高变压器塔下聚集，防止雷击伤亡事故。", hi: "आसमान में बिजली चमकने के समय खुले खेतों में काम करने वाले लोग कभी भी ऊंचे पेड़ों के नीचे शरण न लें।", id: "Saat petir bergemuruh di kebun terbuka, segera evakuasi diri ke pos tertutup. Jangan bernaung di bawah pohon." }
+            },
+            {
+                title: { ms: "Uji Kandungan Oksigen Ruang Silo Tertutup", en: "Oxygen Testing Inside Enclosed Grain Silos", zh: "进入密闭玉米谷物简仓前，必须强制通风15分钟并检测含氧", hi: "साइलो में प्रवेश से पहले वेंटिलेशन सुनिश्चित करें", id: "Uji Ventilasi Oksigen Sebelum Masuk Silo" },
+                desc: { ms: "Sebelum pekerja masuk ke dalam silo penyimpanan jagung yang tertutup, ventilasi udara mesti dijalankan selama 15 minit bagi mengelak lemas.", en: "Never descend into grain silos unless positive air supply ventilation has cleared carbon dioxide pockets.", zh: "粮食筒仓、青贮饲料密闭池极易缺氧窒息，进入清灰检修前必须用轴流风机强鼓风检测氧含量合格。", hi: "अनाज के ऊंचे और बंद भंडारण टैंकों (साइलो) में जाने से पहले दम घुटने से बचने के लिए अंदर हवा भेजें।", id: "Lakukan ventilasi udara bersih minimal 15 menit dan ukur kadar oksigen sebelum kru turun ke dalam silo gandum." }
+            },
+            {
+                title: { ms: "Kunci Pengaman Katup Tangki Pupuk Cair", en: "Locking Chains on Slurry Tank Outlet Valves", zh: "高位粪肥肥料池放水阀、闸阀开关加锁链扣死，防滑脱", hi: "तरल खाद टैंक के मुख्य वाल्व को सुरक्षित रखें", id: "Gembok Pengunci Katup Outlet Pupuk Cair" },
+                desc: { ms: "Pastikan injap pelepas tangki slurry atau cecair najis haiwan dikunci menggunakan rantai bagi menggelakkan letupan gas atau limpahan tidak terkawal.", en: "Secure organic manure tank valve systems with anti-tamper locking pins to prevent accidental slurry blowouts.", zh: "大型粪肥液储罐出口的压力阀闸阀，平时必须加套挂锁和铁链扎牢，防止阀门松脱喷涌发生意外。", hi: "तरल खाद वाले बड़े टैंकों के मुख्य गेट वाल्व को अनियंत्रित फैलाव से बचाने के लिए लोहे की जंजीर से ताला लगाकर रखें।", id: "Gembok tuas katup pembuangan tangki pupuk cair limbah organik agar tidak tergeser secara tidak sengaja." }
+            },
+            {
+                title: { ms: "Alat Pembenih Panjang Reduksi Sakit Pinggang", en: "Ergonomic Tools for Hand Planting Tasks", zh: "推荐手工移栽蔬菜苗时使用长柄手持播种器，保护腰椎", hi: "झुककर काम करने से बचने वाले उपकरणों का उपयोग करें", id: "Penggunaan Alat Penanam Panjang Cegah Cedera Pinggang" },
+                desc: { ms: "Gunakan peralatan bertangkai panjang untuk menanam benih di tanah bagi menghindarkan beban bongkok tulang belakang kronik.", en: "Utilize long-handled mechanical plug planters to mitigate repetitive strain lower-back spinal injuries.", zh: "移栽蔬菜幼苗、插秧时，推广使用手持直立长柄种植器，严禁机械工持续弯腰超过四小时作业。", hi: "खेतों में लगातार झुककर काम करने से होने वाले पीठ दर्द से बचने के लिए लंबी डंडी वाले औजारों का उपयोग करें।", id: "Biasakan menggunakan tugal atau pipa tanam panjang guna menjaga postur tubuh tegak selama menyemai bibit." }
+            },
+            {
+                title: { ms: "Pasang Papan Peringatan Tanah Habis Disemprot", en: "Toxic Hazard Signposts in Sprayed Fields", zh: "打过百草枯高效除草剂的地块，边缘立黄色骷髅剧毒标识牌", hi: "छिड़काव वाले क्षेत्र में चेतावनी बोर्ड लगाएं", id: "Papan Peringatan Kuning Lahan Habis Disemprot" },
+                desc: { ms: "Tegakkan bendera kecil berwarna oren di sekeliling tanah yang baru disembur racun bagi menyekat kemasukan haiwan dan manusia.", en: "Display highly visible toxic hazard flagpoles around farm sectors treated with systemic herbicides.", zh: "刚刚喷过剧毒杀虫农药、除草剂的大田林区边缘，必须插上画有骷髅头的黄色反光中英文警告标志。", hi: "जिस क्षेत्र में जहरीले कीटनाशकों का छिड़काव किया गया हो, वहां 'खतरा, अंदर आना मना है' का बोर्ड लगाएं।", id: "Tancapkan bendera penanda oranye di batas petak lahan yang baru disemprot pestisida guna mencegah masuknya ternak." }
+            },
+            {
+                title: { ms: "Penyediaan Kit Serum Anti-Bisa Ular di Pos", en: "Snakebite Antivenom Kits in Field Cabinets", zh: "农垦偏远医务室药柜常备高效抗蝰蛇、眼镜蛇蛇毒血清", hi: "साइट कार्यालय में सांप के काटने की दवाएं रखें", id: "Serum Anti-Bisa Ular Di Kotak P3K Lapangan" },
+                desc: { ms: "Sediakan sekurang-kurangnya dua botol vaksin antivenom ular di pos perubatan estet luar bandar untuk kes digigit ular berbisa.", en: "Maintain temperature-controlled snake antivenom boxes and tourniquets inside estate administrative offices.", zh: "林木开垦和油棕种植地地处偏远，园区卫生室冰箱内必须常备两支防毒蛇咬伤的抗蛇毒血清药剂。", hi: "जंगल और खेतों के बीच बने कार्यस्थल कार्यालयों की प्राथमिक उपचार पेटी में हमेशा एंटी-वेनम इंजेक्शन रखें।", id: "Kotak darurat pos perkebunan wajib menyediakan serum anti-bisa ular (SABU) guna pertolongan pertama gigitan reptil." }
+            }
+        ]
+    };
+</script>
+
+<script>
+    // App State Variables
+    let currentLanguage = 'ms';
+    let isDarkMode = false;
+    let bookmarks = [];
+    let activeSection = 'home';
+    let activeLocation = 'kilang';
+    let currentFontSizeLevel = 3; // level 1 to 5
+    let mobileSimulatorVisible = false;
+
+    // Font translation scales
+    const fontMultiplierMap = {
+        1: '0.8rem',
+        2: '0.9rem',
+        3: '1rem',
+        4: '1.15rem',
+        5: '1.3rem'
+    };
+    
+    const fontIndicatorMap = {
+        1: { ms: "Sangat Kecil", en: "Extra Small", zh: "极小", hi: "सबसे छोटा", id: "Sangat Kecil" },
+        2: { ms: "Kecil", en: "Small", zh: "小", hi: "छोटा", id: "Kecil" },
+        3: { ms: "Sederhana", en: "Medium", zh: "Medium", hi: "मध्यम", id: "Sederhana" },
+        4: { ms: "Besar", en: "Large", zh: "大", hi: "बड़ा", id: "Besar" },
+        5: { ms: "Sangat Besar", en: "Extra Large", zh: "极大", hi: "बहुत बड़ा", id: "Sangat Besar" }
+    };
+
+    // Load states on load
+    window.onload = function() {
+        // Load bookmarks
+        if (localStorage.getItem('saferpro_v6_bookmarks')) {
+            try {
+                bookmarks = JSON.parse(localStorage.getItem('saferpro_v6_bookmarks'));
+            } catch (e) {
+                bookmarks = [];
+            }
+        }
+        
+        // Load dark theme setting
+        if (localStorage.getItem('saferpro_theme') === 'dark') {
+            isDarkMode = true;
+        } else {
+            isDarkMode = false;
+        }
+
+        setTheme(isDarkMode);
+        changeLanguage('ms'); // standard malay as startup default
+        adjustFontSize(currentFontSizeLevel);
+        updateBookmarkBadge();
+        renderGeneralGuidelines();
+        
+        // Generate Dynamic QR Code image source linking directly to local host URL address
+        generateQRCodeImage();
+    };
+
+    // Toast Alert system (No Alert / No Confirm)
+    function showToast(msg, isError = false) {
+        const toast = document.getElementById('toast');
+        const toastMsg = document.getElementById('toast-msg');
+        const toastIcon = document.getElementById('toast-icon');
+
+        toastMsg.textContent = msg;
+        if (isError) {
+            toastIcon.innerHTML = `<i class="fa-solid fa-triangle-exclamation text-red-500 text-sm"></i>`;
+        } else {
+            toastIcon.innerHTML = `<i class="fa-solid fa-circle-check text-green-500 text-sm"></i>`;
+        }
+
+        toast.classList.remove('opacity-0', 'translate-y-10');
+        toast.classList.add('opacity-100', 'translate-y-0');
+
+        setTimeout(() => {
+            toast.classList.remove('opacity-100', 'translate-y-0');
+            toast.classList.add('opacity-0', 'translate-y-10');
+        }, 3000);
+    }
+
+    // Theme Switch Control
+    function toggleDarkMode() {
+        isDarkMode = !isDarkMode;
+        setTheme(isDarkMode);
+    }
+
+    function setTheme(dark) {
+        isDarkMode = dark;
+        const html = document.documentElement;
+        const icon = document.getElementById('theme-icon');
+        if (isDarkMode) {
+            html.classList.add('dark');
+            icon.className = 'fa-solid fa-sun text-lg text-amber-400';
+            localStorage.setItem('saferpro_theme', 'dark');
+        } else {
+            html.classList.remove('dark');
+            icon.className = 'fa-solid fa-moon text-lg text-slate-600';
+            localStorage.setItem('saferpro_theme', 'light');
+        }
+    }
+
+    // Sidebar Slide control Drawer (Open & Close toggle)
+    function toggleSidebar(id) {
+        const sidebar = document.getElementById(id);
+        const isOpen = sidebar.classList.contains('translate-x-0');
+        
+        // Close other drawers to avoid overlap
+        document.getElementById('settings-sidebar').classList.add('translate-x-full');
+        document.getElementById('settings-sidebar').classList.remove('translate-x-0');
+        document.getElementById('bookmark-sidebar').classList.add('translate-x-full');
+        document.getElementById('bookmark-sidebar').classList.remove('translate-x-0');
+
+        if (!isOpen) {
+            sidebar.classList.remove('translate-x-full');
+            sidebar.classList.add('translate-x-0');
+        }
+    }
+
+    // Font adjusting Continuous Engine Slider (Kecil ke Besar)
+    function adjustFontSize(val) {
+        currentFontSizeLevel = parseInt(val);
+        document.getElementById('font-range').value = currentFontSizeLevel;
+        
+        const indicator = document.getElementById('font-size-indicator');
+        indicator.textContent = fontIndicatorMap[currentFontSizeLevel][currentLanguage] || fontIndicatorMap[currentFontSizeLevel]['ms'];
+
+        // Inject active dynamic CSS property
+        document.documentElement.style.setProperty('--safety-font-multiplier', fontMultiplierMap[currentFontSizeLevel]);
+    }
+
+    // Scroll to Category anchors
+    function scrollToCategories() {
+        document.getElementById('safety-locations').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // Navigate to other major displays
+    function showSection(sectionName) {
+        activeSection = sectionName;
+        
+        // Clear search inputs
+        document.getElementById('search-bar').value = '';
+        document.getElementById('search-bar-mobile').value = '';
+
+        document.getElementById('section-home').classList.add('hidden');
+        document.getElementById('section-general').classList.add('hidden');
+        document.getElementById('section-location').classList.add('hidden');
+
+        if (sectionName === 'home') {
+            document.getElementById('section-home').classList.remove('hidden');
+        } else if (sectionName === 'general') {
+            document.getElementById('section-general').classList.remove('hidden');
+            renderGeneralGuidelines();
+        } else if (sectionName === 'location') {
+            document.getElementById('section-location').classList.remove('hidden');
+            renderLocationGuidelines();
+        }
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Dynamic translation trigger for UI elements
+    function changeLanguage(lang) {
+        currentLanguage = lang;
+        
+        // Update components with data-translate attributes
+        const translations = document.querySelectorAll('[data-translate]');
+        translations.forEach(el => {
+            const key = el.getAttribute('data-translate');
+            if (translationUI[lang] && translationUI[lang][key]) {
+                el.textContent = translationUI[lang][key];
+            }
+        });
+
+        // Search inputs placeholders
+        const searchDesk = document.getElementById('search-bar');
+        const searchMob = document.getElementById('search-bar-mobile');
+        if (translationUI[lang]) {
+            searchDesk.placeholder = translationUI[lang]['search_placeholder'];
+            searchMob.placeholder = translationUI[lang]['search_placeholder_mob'];
+        }
+
+        // Adjust indicators & rendering
+        adjustFontSize(currentFontSizeLevel);
+
+        if (activeSection === 'general') {
+            renderGeneralGuidelines();
+        } else if (activeSection === 'location') {
+            renderLocationGuidelines();
+        }
+        renderBookmarks();
+    }
+
+    // TTS Text Voice Speech Synthesizer (Sound Text)
+    function speakText(text, isButton) {
+        if ('speechSynthesis' in window) {
+            window.speechSynthesis.cancel(); // Stop anything active
+
+            const utterance = new SpeechSynthesisUtterance(text);
+            
+            const voiceMap = {
+                ms: 'ms-MY',
+                en: 'en-US',
+                zh: 'zh-CN',
+                hi: 'hi-IN',
+                id: 'id-ID'
+            };
+
+            utterance.lang = voiceMap[currentLanguage] || 'ms-MY';
+            utterance.rate = 0.92; // slightly slower for clear on-site announcements
+
+            if (isButton) {
+                isButton.classList.add('text-orange-500', 'animate-pulse');
+                utterance.onend = () => {
+                    isButton.classList.remove('text-orange-500', 'animate-pulse');
+                };
+            }
+
+            window.speechSynthesis.speak(utterance);
+        } else {
+            showToast("Peranti anda tidak menyokong pembacaan audio (TTS).", true);
+        }
+    }
+
+    // Speech recognition module (Voice search)
+    function startVoiceSearch() {
+        const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+        if (!SpeechRecognition) {
+            showToast("Pembaca pengecaman suara tidak disokong pada pelayar ini.", true);
+            return;
+        }
+
+        const recognition = new SpeechRecognition();
+        const voiceMap = {
+            ms: 'ms-MY',
+            en: 'en-US',
+            zh: 'zh-CN',
+            hi: 'hi-IN',
+            id: 'id-ID'
+        };
+
+        recognition.lang = voiceMap[currentLanguage] || 'ms-MY';
+        recognition.interimResults = false;
+        recognition.maxAlternatives = 1;
+
+        showToast("Sila sebut kata kunci carian anda... (Sistem mendengar)");
+        recognition.start();
+
+        recognition.onresult = function(event) {
+            const speechResult = event.results[0][0].transcript;
+            showToast(`Carian dikesan: "${speechResult}"`);
+            
+            document.getElementById('search-bar').value = speechResult;
+            document.getElementById('search-bar-mobile').value = speechResult;
+            handleSearch(speechResult);
+        };
+
+        recognition.onspeechend = function() {
+            recognition.stop();
+        };
+
+        recognition.onerror = function(event) {
+            showToast("Isyarat suara tidak jelas. Sila cuba sekali lagi.", true);
+        };
+    }
+
+    // Search query filtration engine
+    function handleSearch(keyword) {
+        keyword = keyword.toLowerCase().trim();
+        
+        if (activeSection === 'general') {
+            const items = document.querySelectorAll('.general-card-item');
+            let count = 0;
+            items.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const desc = item.getAttribute('data-desc').toLowerCase();
+                if (title.includes(keyword) || desc.includes(keyword)) {
+                    item.classList.remove('hidden');
+                    count++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            document.getElementById('general-search-count').textContent = `Menunjukkan ${count} daripada 20`;
+        } else if (activeSection === 'location') {
+            const items = document.querySelectorAll('.location-card-item');
+            let count = 0;
+            items.forEach(item => {
+                const title = item.getAttribute('data-title').toLowerCase();
+                const desc = item.getAttribute('data-desc').toLowerCase();
+                if (title.includes(keyword) || desc.includes(keyword)) {
+                    item.classList.remove('hidden');
+                    count++;
+                } else {
+                    item.classList.add('hidden');
+                }
+            });
+            document.getElementById('location-badge').textContent = `${count} Padanan Dijumpai`;
+        } else {
+            showSection('general');
+            document.getElementById('search-bar').value = keyword;
+            document.getElementById('search-bar-mobile').value = keyword;
+            handleSearch(keyword);
+        }
+    }
+
+    // Toggles the dynamic expansion of individual card information
+    function toggleCardExpand(uid) {
+        const contentDiv = document.getElementById(`desc_${uid}`);
+        const buttonTextSpan = document.getElementById(`btn-text_${uid}`);
+        const arrowIcon = document.getElementById(`arrow-icon_${uid}`);
+        const isOpen = contentDiv.classList.contains('expanded');
+
+        if (isOpen) {
+            contentDiv.classList.remove('expanded');
+            buttonTextSpan.textContent = translationUI[currentLanguage]['open_info'] || "Buka Info";
+            arrowIcon.className = "fa-solid fa-chevron-down text-[9px]";
+        } else {
+            contentDiv.classList.add('expanded');
+            buttonTextSpan.textContent = translationUI[currentLanguage]['close_info'] || "Tutup Info";
+            arrowIcon.className = "fa-solid fa-chevron-up text-[9px]";
+        }
+    }
+
+    // Populate general rules (20 items with toggle expand/collapse detail actions)
+    function renderGeneralGuidelines() {
+        const container = document.getElementById('general-guidelines-list');
+        container.innerHTML = '';
+
+        dataGeneral.forEach((item, index) => {
+            const uid = `gen_${index}`;
+            const titleText = item.title[currentLanguage] || item.title['ms'];
+            const descText = item.desc[currentLanguage] || item.desc['ms'];
+            const isBookmarked = bookmarks.some(b => b.id === uid);
+
+            let badgeBg = "bg-green-500/10 text-green-600 dark:text-green-400 border-green-500/20";
+            let badgeLabel = { ms: "Peringkat Asas", en: "Basic Level", zh: "基础防护", hi: "मूल स्तर", id: "Tingkat Dasar" };
+            if (item.risk === "high") {
+                badgeBg = "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20";
+                badgeLabel = { ms: "Peringkat Tinggi", en: "High Warning", zh: "高危防护", hi: "उच्च स्तर", id: "Tingkat Tinggi" };
+            } else if (item.risk === "extreme") {
+                badgeBg = "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
+                badgeLabel = { ms: "Bahaya Nyawa", en: "Fatal Danger", zh: "致命危险", hi: "घातक स्तर", id: "Bahaya Fatal" };
+            }
+
+            const currentBadgeText = badgeLabel[currentLanguage] || badgeLabel['ms'];
+            const labelListen = translationUI[currentLanguage]['listen'] || 'Dengar';
+            const labelSave = isBookmarked ? (translationUI[currentLanguage]['saved'] || 'Disimpan') : (translationUI[currentLanguage]['save'] || 'Simpan');
+            const labelOpenInfo = translationUI[currentLanguage]['open_info'] || 'Buka Info';
+
+            const card = document.createElement('div');
+            card.className = "general-card-item bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between space-y-4";
+            card.setAttribute('data-title', titleText);
+            card.setAttribute('data-desc', descText);
+
+            card.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div class="bg-orange-500/10 text-orange-500 p-2.5 rounded-xl">
+                            <i class="fa-solid ${item.icon} text-lg"></i>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <!-- Toggle Button (Buka / Tutup Semula) -->
+                            <button onclick="toggleCardExpand('${uid}')" class="px-3 py-1 bg-slate-100 hover:bg-orange-500 hover:text-white dark:bg-slate-800 text-[10px] font-black rounded-lg transition-all flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                                <span id="btn-text_${uid}">${labelOpenInfo}</span>
+                                <i id="arrow-icon_${uid}" class="fa-solid fa-chevron-down text-[9px]"></i>
+                            </button>
+                            <span class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded border ${badgeBg}">${currentBadgeText}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-extrabold text-slate-800 dark:text-slate-100 dynamic-title leading-snug">${index + 1}. ${titleText}</h4>
+                        
+                        <!-- Toggleable expand container (Boleh Buka & Tutup Semula) -->
+                        <div id="desc_${uid}" class="expandable-content">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed dynamic-text bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200/40 dark:border-slate-800/40">${descText}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <!-- Sound Text Button -->
+                    <button onclick="speakText('${titleText}. ${descText}', this)" class="text-slate-400 hover:text-orange-500 p-1.5 transition text-xs flex items-center gap-1.5 font-bold">
+                        <i class="fa-solid fa-volume-high text-sm"></i> <span>${labelListen}</span>
+                    </button>
+                    <!-- Bookmark Toggle Button -->
+                    <button onclick="toggleBookmark('${uid}', 'general', ${index})" class="p-1.5 transition text-xs flex items-center gap-1.5 ${isBookmarked ? 'text-orange-500' : 'text-slate-400 hover:text-orange-500'}">
+                        <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark text-sm"></i> <span class="font-bold">${labelSave}</span>
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Show details for the 4 key sectors
+    function showLocation(locName) {
+        activeLocation = locName;
+        showSection('location');
+    }
+
+    // Populate sector specific guidelines (20 custom items with expand/collapse detail actions)
+    function renderLocationGuidelines() {
+        const items = dataLocations[activeLocation];
+        const container = document.getElementById('location-guidelines-list');
+        
+        let locTitle = "";
+        let locDesc = "";
+        if (activeLocation === 'kilang') {
+            locTitle = translationUI[currentLanguage]['loc_kilang_title'];
+            locDesc = translationUI[currentLanguage]['loc_kilang_desc'];
+        } else if (activeLocation === 'pembinaan') {
+            locTitle = translationUI[currentLanguage]['loc_pembinaan_title'];
+            locDesc = translationUI[currentLanguage]['loc_pembinaan_desc'];
+        } else if (activeLocation === 'bengkel') {
+            locTitle = translationUI[currentLanguage]['loc_bengkel_title'];
+            locDesc = translationUI[currentLanguage]['loc_bengkel_desc'];
+        } else if (activeLocation === 'perladangan') {
+            locTitle = translationUI[currentLanguage]['loc_perladangan_title'];
+            locDesc = translationUI[currentLanguage]['loc_perladangan_desc'];
+        }
+
+        document.getElementById('location-detail-title').textContent = locTitle;
+        document.getElementById('location-detail-desc').textContent = locDesc;
+
+        container.innerHTML = '';
+
+        items.forEach((item, index) => {
+            const uid = `loc_${activeLocation}_${index}`;
+            const titleText = item.title[currentLanguage] || item.title['ms'];
+            const descText = item.desc[currentLanguage] || item.desc['ms'];
+            const isBookmarked = bookmarks.some(b => b.id === uid);
+
+            // Risk ratings variables
+            let badgeBg = "bg-blue-500/10 text-blue-600 dark:text-blue-400 border-blue-500/20";
+            let badgeLabel = { ms: "SOP Tapak Kerja", en: "Worksite SOP", zh: "现场执行规程", hi: "साइट नियम", id: "SOP Lapangan" };
+
+            if (index % 3 === 0) {
+                badgeBg = "bg-orange-500/10 text-orange-600 dark:text-orange-400 border-orange-500/20";
+                badgeLabel = { ms: "Perlindungan Tinggi", en: "High Warning", zh: "高危防御", hi: "उच्च सुरक्षा", id: "Perlindungan Tinggi" };
+            } else if (index % 5 === 0) {
+                badgeBg = "bg-red-500/10 text-red-600 dark:text-red-400 border-red-500/20";
+                badgeLabel = { ms: "Bahaya Kritikal", en: "Critical Danger", zh: "致命避险", hi: "गंभीर खतरा", id: "Bahaya Kritis" };
+            }
+
+            const currentBadgeText = badgeLabel[currentLanguage] || badgeLabel['ms'];
+            const labelListen = translationUI[currentLanguage]['listen'] || 'Dengar';
+            const labelSave = isBookmarked ? (translationUI[currentLanguage]['saved'] || 'Disimpan') : (translationUI[currentLanguage]['save'] || 'Simpan');
+            const labelOpenInfo = translationUI[currentLanguage]['open_info'] || 'Buka Info';
+
+            const card = document.createElement('div');
+            card.className = "location-card-item bg-white dark:bg-slate-900 border border-slate-200/80 dark:border-slate-800/80 rounded-2xl p-5 shadow-sm hover:shadow-md transition duration-300 flex flex-col justify-between space-y-4";
+            card.setAttribute('data-title', titleText);
+            card.setAttribute('data-desc', descText);
+
+            card.innerHTML = `
+                <div class="space-y-3">
+                    <div class="flex items-start justify-between">
+                        <div class="bg-orange-500/10 text-orange-500 p-2.5 rounded-xl">
+                            <i class="fa-solid fa-shield-halved text-lg"></i>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <!-- Toggle Button (Buka / Tutup Semula) -->
+                            <button onclick="toggleCardExpand('${uid}')" class="px-3 py-1 bg-slate-100 hover:bg-orange-500 hover:text-white dark:bg-slate-800 text-[10px] font-black rounded-lg transition-all flex items-center gap-1.5 border border-slate-200 dark:border-slate-700">
+                                <span id="btn-text_${uid}">${labelOpenInfo}</span>
+                                <i id="arrow-icon_${uid}" class="fa-solid fa-chevron-down text-[9px]"></i>
+                            </button>
+                            <span class="text-[10px] font-bold tracking-wider uppercase px-2.5 py-1 rounded border ${badgeBg}">${currentBadgeText}</span>
+                        </div>
+                    </div>
+                    <div class="space-y-1">
+                        <h4 class="font-extrabold text-slate-800 dark:text-slate-100 dynamic-title leading-snug">${index + 1}. ${titleText}</h4>
+                        
+                        <!-- Toggleable expand container (Boleh Buka & Tutup Semula) -->
+                        <div id="desc_${uid}" class="expandable-content">
+                            <p class="text-xs text-slate-500 dark:text-slate-400 leading-relaxed dynamic-text bg-slate-50 dark:bg-slate-950 p-3 rounded-xl border border-slate-200/40 dark:border-slate-800/40">${descText}</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-slate-100 dark:border-slate-800">
+                    <!-- Sound Text Button -->
+                    <button onclick="speakText('${titleText}. ${descText}', this)" class="text-slate-400 hover:text-orange-500 p-1.5 transition text-xs flex items-center gap-1.5 font-bold">
+                        <i class="fa-solid fa-volume-high text-sm"></i> <span>${labelListen}</span>
+                    </button>
+                    <!-- Bookmark Toggle Button -->
+                    <button onclick="toggleBookmark('${uid}', 'location', ${index})" class="p-1.5 transition text-xs flex items-center gap-1.5 ${isBookmarked ? 'text-orange-500' : 'text-slate-400 hover:text-orange-500'}">
+                        <i class="fa-${isBookmarked ? 'solid' : 'regular'} fa-bookmark text-sm"></i> <span class="font-bold">${labelSave}</span>
+                    </button>
+                </div>
+            `;
+            container.appendChild(card);
+        });
+    }
+
+    // Toggle bookmark list storage
+    function toggleBookmark(id, type, index) {
+        const existIdx = bookmarks.findIndex(b => b.id === id);
+        
+        if (existIdx > -1) {
+            bookmarks.splice(existIdx, 1);
+            showToast("Garis panduan berjaya dikeluarkan dari senarai rujukan.");
+        } else {
+            let titleVal = "";
+            let descVal = "";
+
+            if (type === 'general') {
+                const item = dataGeneral[index];
+                titleVal = item.title;
+                descVal = item.desc;
+            } else {
+                const item = dataLocations[activeLocation][index];
+                titleVal = item.title;
+                descVal = item.desc;
+            }
+
+            bookmarks.push({
+                id: id,
+                type: type,
+                index: index,
+                location: type === 'location' ? activeLocation : null,
+                title: titleVal,
+                desc: descVal
+            });
+
+            showToast("Panduan keselamatan berjaya ditanda buku!");
+        }
+
+        localStorage.setItem('saferpro_v6_bookmarks', JSON.stringify(bookmarks));
+        updateBookmarkBadge();
+
+        if (activeSection === 'general') {
+            renderGeneralGuidelines();
+        } else if (activeSection === 'location') {
+            renderLocationGuidelines();
+        }
+        renderBookmarks();
+    }
+
+    function updateBookmarkBadge() {
+        const badge = document.getElementById('bookmark-badge');
+        if (bookmarks.length > 0) {
+            badge.textContent = bookmarks.length;
+            badge.classList.remove('hidden');
+        } else {
+            badge.classList.add('hidden');
+        }
+    }
+
+    // Populate saved bookmarks sidebar
+    function renderBookmarks() {
+        const listContainer = document.getElementById('bookmarks-list');
+        const emptyState = document.getElementById('bookmarks-empty');
+
+        listContainer.innerHTML = '';
+
+        if (bookmarks.length === 0) {
+            emptyState.classList.remove('hidden');
+            return;
+        }
+
+        emptyState.classList.add('hidden');
+
+        bookmarks.forEach(b => {
+            const displayTitle = b.title[currentLanguage] || b.title['ms'];
+            const displayDesc = b.desc[currentLanguage] || b.desc['ms'];
+
+            const item = document.createElement('div');
+            item.className = "bg-slate-50 dark:bg-slate-800 p-4 rounded-xl border border-slate-200/50 dark:border-slate-700/50 space-y-2.5 relative";
+            
+            item.innerHTML = `
+                <div class="pr-5 space-y-1">
+                    <span class="text-[9px] font-extrabold text-orange-500 uppercase tracking-widest">${b.type === 'general' ? 'Am / General' : b.location}</span>
+                    <h5 class="font-extrabold text-slate-800 dark:text-slate-100 text-xs leading-snug">${displayTitle}</h5>
+                    <p class="text-[10px] text-slate-500 dark:text-slate-400 leading-normal line-clamp-2">${displayDesc}</p>
+                </div>
+                <div class="flex justify-between items-center pt-2 border-t border-slate-200/40 dark:border-slate-700/40">
+                    <button onclick="speakText('${displayTitle}. ${displayDesc}', this)" class="text-slate-400 hover:text-orange-500 transition text-[10px] font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-volume-high"></i> Listen
+                    </button>
+                    <button onclick="removeIndividualBookmark('${b.id}')" class="text-rose-400 hover:text-rose-600 transition text-[10px] font-bold flex items-center gap-1">
+                        <i class="fa-solid fa-trash-can"></i> Remove
+                    </button>
+                </div>
+            `;
+            listContainer.appendChild(item);
+        });
+    }
+
+    function removeIndividualBookmark(id) {
+        const index = bookmarks.findIndex(b => b.id === id);
+        if (index > -1) {
+            bookmarks.splice(index, 1);
+            localStorage.setItem('saferpro_v6_bookmarks', JSON.stringify(bookmarks));
+            updateBookmarkBadge();
+            renderBookmarks();
+            showToast("Item rujukan telah dialih.");
+            
+            if (activeSection === 'general') {
+                renderGeneralGuidelines();
+            } else if (activeSection === 'location') {
+                renderLocationGuidelines();
+            }
+        }
+    }
+
+    function clearAllBookmarks() {
+        if (bookmarks.length === 0) return;
+        
+        bookmarks = [];
+        localStorage.removeItem('saferpro_v6_bookmarks');
+        updateBookmarkBadge();
+        renderBookmarks();
+        showToast("Semua rujukan berjaya dikosongkan!");
+        
+        if (activeSection === 'general') {
+            renderGeneralGuidelines();
+        } else if (activeSection === 'location') {
+            renderLocationGuidelines();
+        }
+    }
+
+    // Toggle Mobile view simulator (Boleh Buka & Tutup Semula)
+    function toggleMobileSimulator() {
+        mobileSimulatorVisible = !mobileSimulatorVisible;
+        const wrapper = document.getElementById('mobile-simulator-wrapper');
+        if (mobileSimulatorVisible) {
+            wrapper.classList.remove('hidden');
+            showToast("Simulator mudah alih diaktifkan.");
+        } else {
+            wrapper.classList.add('hidden');
+            showToast("Simulator mudah alih disorokkan.");
+        }
+    }
+
+    // Dynamic QR Generator Integration (Boleh Buka & Tutup Semula)
+    function toggleQRModal() {
+        const modal = document.getElementById('qr-modal');
+        if (modal.classList.contains('hidden')) {
+            modal.classList.remove('hidden');
+        } else {
+            modal.classList.add('hidden');
+        }
+    }
+
+    function generateQRCodeImage() {
+        // Obtains current web URL dynamically
+        const currentUrl = window.location.href || 'https://saferpro.industrial.safety';
+        const encodedUrl = encodeURIComponent(currentUrl);
+        // Calls high quality, fast API for QR Codes
+        const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=250x250&data=${encodedUrl}&color=1e293b&bgcolor=ffffff&qzone=1`;
+        
+        document.getElementById('qr-image').src = qrApiUrl;
+    }
+
+    function printBadge() {
+        // Provides a clear printable badge window popup
+        const currentUrl = window.location.href || 'https://saferpro.industrial.safety';
+        const qrUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(currentUrl)}`;
+        
+        const printWindow = window.open('', '_blank');
+        printWindow.document.write(`
+            <html>
+            <head>
+                <title>Cetak Kod QR SAFER PRO</title>
+                <style>
+                    body { font-family: 'Helvetica Neue', Arial, sans-serif; text-align: center; padding: 40px; color: #1e293b; }
+                    .badge { border: 4px dashed #f97316; border-radius: 24px; padding: 30px; max-width: 400px; margin: 0 auto; background: #fff; box-shadow: 0 4px 15px rgba(0,0,0,0.1); }
+                    h1 { margin-top: 0; font-size: 28px; font-weight: 900; color: #111827; letter-spacing: 1px; }
+                    p { font-size: 14px; color: #4b5563; margin-bottom: 25px; line-height: 1.5; }
+                    img { border: 10px solid #f8fafc; border-radius: 12px; }
+                    .footer { margin-top: 25px; font-size: 11px; text-transform: uppercase; font-weight: bold; color: #9ca3af; letter-spacing: 2px; }
+                </style>
+            </head>
+            <body onload="window.print()">
+                <div class="badge">
+                    <h1>SAFER PRO</h1>
+                    <p>IMBAS UNTUK AKSES SERTA-MERTA GARIS PANDUAN KESELAMATAN K3 DI TELEFON LAPANGAN KERJA</p>
+                    <img src="${qrUrl}" alt="QR Code">
+                    <div class="footer">Sifar Kemalangan Industri &bull; Safe Work Zone</div>
+                </div>
+            </body>
+            </html>
+        `);
+        printWindow.document.close();
+    }
+</script>
+</body>
+</html>
